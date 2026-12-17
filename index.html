@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhimanyu K — Growth &amp; Performance Marketing</title>
+  <meta name="description" content="Abhimanyu K — Performance Marketing & Paid Social portfolio. Meta Ads funnel diagnostics, CrewAI campaign automation, Google Analytics 4, and agency case studies." />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SQ1JVLS7HF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SQ1JVLS7HF');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --surface-2: #f4f4f5;
+      --border: rgba(24, 24, 27, 0.10);
+      --border-lime: rgba(15, 118, 110, 0.30);
+      --text: #18181b;
+      --muted: #52525b;
+      --dim: #71717a;
+      --lime: #0f766e;
+      --lime-btn: #18181b;
+      --lime-hover: #0f766e;
+      --lime-soft: rgba(15, 118, 110, 0.08);
+      --amber: #b45309;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(900px 420px at 88% -5%, rgba(15, 118, 110, 0.06), transparent 60%),
+        radial-gradient(650px 380px at 5% 22%, rgba(24, 24, 27, 0.03), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(250, 250, 249, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--lime-btn);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav a {
+      padding: 7px 12px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--muted);
+      border-radius: 8px;
+      transition: color 0.16s, background 0.16s;
+    }
+
+    .nav a:hover, .nav a.active {
+      color: var(--lime);
+      background: var(--lime-soft);
+    }
+
+    .top-cta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-lime {
+      background: var(--lime-btn);
+      color: #ffffff;
+    }
+
+    .btn-lime:hover {
+      background: var(--lime-hover);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-lime);
+      color: var(--lime);
+    }
+
+    .btn-xs {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .burger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .drawer {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 20px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .drawer.open { display: flex; }
+    .drawer a {
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .drawer a:hover { background: var(--lime-soft); color: var(--lime); }
+
+    @media (min-width: 880px) {
+      .nav { display: flex; }
+      .burger { display: none; }
+      .drawer { display: none !important; }
+    }
+
+    /* Bento Hero */
+    .hero {
+      padding: 40px 0 36px;
+    }
+
+    .bento-hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .hero { padding: 56px 0 44px; }
+      .bento-hero {
+        grid-template-columns: 1.55fr 1fr;
+        gap: 16px;
+      }
+    }
+
+    .hero-main {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    @media (min-width: 720px) {
+      .hero-main { padding: 36px; }
+    }
+
+    .avail-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--lime-soft);
+      border: 1px solid var(--border-lime);
+      color: var(--lime);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+    }
+
+    .avail-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.4vw, 3.25rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin: 14px 0 14px;
+    }
+
+    .hl { color: var(--lime); }
+
+    .hero-copy {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 58ch;
+      margin: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 14px;
+    }
+
+    .side-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--lime);
+      font-weight: 600;
+    }
+
+    .kv-list {
+      margin-top: 12px;
+      display: grid;
+      gap: 9px;
+      font-size: 0.85rem;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    }
+    .kv-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .kv-row span:first-child { color: var(--dim); font-family: var(--font-mono); font-size: 0.76rem; }
+    .kv-row span:last-child { text-align: right; font-weight: 500; }
+
+    .truth-mini {
+      background: linear-gradient(145deg, rgba(15, 118, 110, 0.06), var(--surface));
+      border: 1px solid var(--border-lime);
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: 0 1px 3px rgba(24, 24, 27, 0.04);
+    }
+
+    .truth-mini p {
+      margin: 8px 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Section */
+    section {
+      padding: 52px 0;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      letter-spacing: -0.025em;
+      margin: 6px 0 0;
+    }
+
+    .sec-sub {
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0;
+      font-size: 0.93rem;
+    }
+
+    /* Interactive Funnel Diagnostic Simulator */
+    .diag-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 820px) {
+      .diag-shell {
+        grid-template-columns: 0.95fr 1.25fr;
+        padding: 28px;
+      }
+    }
+
+    .diag-buttons {
+      display: grid;
+      gap: 8px;
+    }
+
+    .diag-btn {
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: all 0.16s ease;
+    }
+
+    .diag-btn strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+
+    .diag-btn span {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--dim);
+    }
+
+    .diag-btn.active {
+      background: var(--lime-soft);
+      border-color: var(--border-lime);
+    }
+
+    .diag-btn.active strong { color: var(--lime); }
+    .diag-btn.active span { color: var(--text); }
+
+    .diag-output {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .diag-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 540px) {
+      .diag-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .diag-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .diag-box small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--lime);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .diag-box p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Case Studies (Interactive Master + Grid) */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .pill-filter {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.83rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .pill-filter.active {
+      background: var(--lime-btn);
+      color: #ffffff;
+      border-color: var(--lime-btn);
+      font-weight: 600;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .work-grid { grid-template-columns: repeat(2, 1fr); }
+      .work-card.wide { grid-column: span 2; }
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .work-card:hover {
+      border-color: var(--border-lime);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .work-card.hidden { display: none; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .badge-lime {
+      background: var(--lime-soft);
+      color: var(--lime);
+      border: 1px solid var(--border-lime);
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(255, 176, 32, 0.3);
+    }
+
+    .badge-muted {
+      background: rgba(15, 23, 42, 0.05);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .work-title {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      margin: 8px 0 8px;
+      letter-spacing: -0.015em;
+    }
+
+    .work-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.91rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .scope-note {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-left: 3px solid #d97706;
+      background: rgba(245, 158, 11, 0.08);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.83rem;
+      color: var(--text);
+    }
+
+    .scope-note span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: #b45309;
+      margin-bottom: 2px;
+    }
+
+    .scope-note.done {
+      border-left-color: #059669;
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .scope-note.done span {
+      color: #047857;
+    }
+
+    .compact-practicals {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 820px) {
+      .compact-practicals { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    }
+
+    /* Visual Funnel Flow inside Internship Card */
+    .funnel-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .funnel-strip { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .funnel-step {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .funnel-step small {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--lime);
+      display: block;
+    }
+
+    .funnel-step strong {
+      display: block;
+      font-size: 0.88rem;
+      margin: 3px 0;
+    }
+
+    .funnel-step p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Real Data SVG Charts */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .chart-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .chart-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .chart-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--lime);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 4px;
+    }
+
+    .chart-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .avatar-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--lime-soft);
+      border: 1px solid var(--border-lime);
+      color: var(--lime);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .drawer-detail {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .drawer-detail.open { display: block; }
+
+    .drawer-detail ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 5px;
+    }
+
+    .work-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Terminal Preview inside AI Card */
+    .cli-box {
+      margin-top: 14px;
+      background: #0f172a;
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      overflow-x: auto;
+    }
+
+    .cli-box .cmd { color: #2dd4bf; }
+
+    /* Ledger: Credentials, Experiment Queue, Stack */
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 780px) {
+      .ledger-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .cert-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cert-tile h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      margin: 4px 0;
+    }
+
+    .cert-tile p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Two-column Experiment & Edu */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 800px) {
+      .split-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .panel h3 {
+      font-family: var(--font-display);
+      margin: 0 0 12px;
+      font-size: 1.08rem;
+    }
+
+    /* Contact Banner */
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(15, 118, 110, 0.07), var(--surface) 60%);
+      border: 1px solid var(--border-lime);
+      border-radius: 22px;
+      padding: 28px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(24, 24, 27, 0.04);
+    }
+
+    @media (min-width: 820px) {
+      .cta-banner {
+        grid-template-columns: 1.2fr 1fr;
+        padding: 36px;
+      }
+    }
+
+    .cta-buttons {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 500px) {
+      .cta-buttons { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 38px;
+      color: var(--dim);
+      font-size: 0.82rem;
+    }
+
+    .foot-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media print {
+      .topbar, .filter-row, .hero-actions, .burger { display: none !important; }
+      body { background: #fff; color: #111; }
+      .work-card, .panel, .cert-tile, .hero-main, .side-card {
+        background: #fff; border-color: #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="logo">
+        <span class="logo-mark">AK</span>
+        <span>Abhimanyu K</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="#work">Case Studies</a>
+        <a href="#diagnostics">Funnel Lab</a>
+        <a href="#credentials">Certificates</a>
+        <a href="#roadmap">Next Tests</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="top-cta">
+        <button type="button" onclick="window.print()" class="btn btn-ghost btn-xs">Save PDF</button>
+        <a href="#contact" class="btn btn-lime btn-xs">Hire / Connect</a>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="drawer" id="mobileDrawer">
+      <a href="#work">Case Studies</a>
+      <a href="#diagnostics">Funnel Lab</a>
+      <a href="#credentials">Certificates</a>
+      <a href="#roadmap">Next Tests</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+
+    <!-- Bento Hero -->
+    <section class="hero" style="border-top:none;">
+      <div class="bento-hero">
+        <div class="hero-main">
+          <div>
+            <div class="avail-tag">
+              <span class="avail-dot"></span>
+              Available · Agency Performance Marketing Roles
+            </div>
+            <h1>
+              Paid social funnels, <span class="hl">D2C CRO audits</span>, and AI-assisted campaign ops.
+            </h1>
+            <p class="hero-copy">
+              I'm Abhimanyu K — a Performance Marketing &amp; Paid Social specialist (Google Ads Search, Measurement, GA4 &amp; HubSpot certified; final-year BBA Digital Marketing). Completed a 2-month agency internship at Tripple One Solutions (Noida), audited live D2C Meta funnels, and shipped an open-source CrewAI campaign planner.
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-lime">Explore Proof of Work →</a>
+            <a href="#diagnostics" class="btn btn-ghost">Test My Funnel Thinking</a>
+            <a href="assets/Abhimanyu_K_CV.pdf" download class="btn btn-ghost">Download CV</a>
+            <a href="https://www.linkedin.com/in/abhimanyu-k-117271320/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn</a>
+            <a href="https://github.com/Abhimanyu0012" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub</a>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="side-card">
+            <div class="profile-top">
+              <div class="avatar-box">
+                <img src="assets/photo.jpg" alt="Abhimanyu K" onerror="this.style.display='none'; this.parentElement.textContent='AK';" />
+              </div>
+              <div>
+                <span class="kicker">Candidate Profile</span>
+                <div style="font-weight:700; font-size:0.98rem;">Abhimanyu K</div>
+              </div>
+            </div>
+            <div class="kv-list">
+              <div class="kv-row"><span>PRIMARY</span><span>Meta Ads Manager</span></div>
+              <div class="kv-row"><span>PARALLEL</span><span>Google Ads + GA4</span></div>
+              <div class="kv-row"><span>INTERNSHIP</span><span>Tripple One Solutions (Jun–Aug '26)</span></div>
+              <div class="kv-row"><span>DEGREE</span><span>BBA (Hons.) DM · CU (7.3 CGPA)</span></div>
+              <div class="kv-row"><span>BASE</span><span>Chandigarh · From Kannur, KL</span></div>
+            </div>
+          </div>
+
+          <div class="truth-mini">
+            <span class="kicker">Core Focus &amp; Scope Policy</span>
+            <p>
+              <strong>Verified Stack:</strong> Google Ads Search (2026), Measurement &amp; GA4 (2026), HubSpot Email Marketing, Tripple One Solutions internship, Minimalist Meta &amp; CRO audit, Local Google Search blueprint, WordPress/Mailchimp/Meta funnel, CrewAI planner, MotoGear prototype.<br />
+              <strong>Honest Framing:</strong> Every card separates live audits from prototypes and queued spend — zero invented ROAS.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section id="work">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">01 / Selected Proof of Work</span>
+          <h2>Case Studies &amp; Hands-On Builds</h2>
+        </div>
+        <p class="sec-sub">Every entry separates what was built from what stayed in sandbox/draft mode — zero invented ROAS.</p>
+      </div>
+
+      <div class="filter-row" role="tablist" aria-label="Filter projects">
+        <button class="pill-filter active" data-filter="all">All (5)</button>
+        <button class="pill-filter" data-filter="meta-cro">Meta &amp; CRO</button>
+        <button class="pill-filter" data-filter="google-ads">Google Ads</button>
+        <button class="pill-filter" data-filter="internship">Internship</button>
+        <button class="pill-filter" data-filter="ai">AI Workflows</button>
+        <button class="pill-filter" data-filter="data-ecom">E-Com Prototype</button>
+      </div>
+
+      <div class="work-grid">
+
+        <!-- 0. Minimalist Meta Ad Library & Funnel Teardown -->
+        <article class="work-card wide" data-category="meta-cro">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center;">
+              <span class="badge badge-lime">Meta Ads + CRO · Dec 2026</span>
+              <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--dim);">8 Active Ads · 3 Landing URLs · Live PDP Audit</span>
+            </div>
+            <h3 class="work-title">Minimalist — Meta Ad Library &amp; D2C Funnel Teardown</h3>
+            <p class="work-desc">
+              Compared Minimalist's 5-month evergreen winners (Jul 2026) against fresh December 2026 tests and audited post-click message match, PDP CRO, and GA4 UTM hygiene on <code>beminimalist.co</code>.
+            </p>
+
+            <div class="funnel-strip">
+              <div class="funnel-step">
+                <small>01 · EVERGREEN AOV (JUL '26)</small>
+                <strong>3-Item Basket Economics</strong>
+                <p>4 ads active 5+ mos; static <code>B2G3RDFREE</code> scaled across 5 ads to a dedicated offer LP.</p>
+              </div>
+              <div class="funnel-step">
+                <small>02 · CREATOR TESTS (DEC '26)</small>
+                <strong>Partnership Video Pivot</strong>
+                <p>100% video; 3/4 creator ads. Caught <code>"Comment for link"</code> &amp; raw brief text leaked in paid copy.</p>
+              </div>
+              <div class="funnel-step">
+                <small>03 · PDP &amp; GA4 AUDIT</small>
+                <strong>4 Fixable Funnel Leaks</strong>
+                <p>Bundle ad lands on single-SKU <code>retinoid-2</code> PDP (0 reviews, buried offers, no sticky ATC, missing <code>utm_medium</code>).</p>
+              </div>
+            </div>
+
+            <div class="chips">
+              <span class="chip">Meta Ad Library</span>
+              <span class="chip">Message Match</span>
+              <span class="chip">PDP CRO</span>
+              <span class="chip">GA4 UTMs</span>
+              <span class="chip">A/B Hypotheses</span>
+            </div>
+
+            <div class="scope-note done">
+              <span>Verified Audit Scope</span>
+              Independent teardown from public Meta Ad Library creatives (<code>Minimalistinc</code> → <code>beminimalist.co</code>) and live landing page inspection — no internal ad-account spend or ROAS claimed.
+            </div>
+
+            <div class="drawer-detail" id="detail-minimalist">
+              <strong>Key Audit Findings &amp; Test Hypotheses:</strong>
+              <ul>
+                <li><strong>Message-Match Break (Ad 1700335027907222):</strong> Copy promises a <em>"custom bundle based on your skin type &amp; concerns"</em>, but routes to <code>/products/retinoid-2</code> (₹664) with no bundle builder, while <code>B2G3RDFREE</code> ads route cleanly to <code>/pages/minimalist-b2g3rdfree-one-product-free</code>.</li>
+                <li><strong>PDP CRO Gaps (<code>retinoid-2</code>):</strong> 0 visible customer reviews/stars, <code>Offers (5)</code> drawer buried below the 7-thumbnail fold, and no sticky Add-to-Cart bar on desktop or mobile scroll.</li>
+                <li><strong>Paid-Social QA &amp; UTMs:</strong> Dec Partnership Ad <code>2137879566867583</code> left <code>"please ensure these hashtags are included in"</code> live in paid copy; <code>retinoid-2</code> URL misses <code>utm_medium</code> &amp; <code>utm_campaign</code> for clean GA4 attribution.</li>
+                <li><strong>3 Prioritized Tests:</strong> (1) Route bundle ad to a multi-SKU selector, (2) Surface review count + <code>B2G3RDFREE</code> badge above the fold with sticky mobile ATC, (3) Strip organic comment CTAs and enforce standardized Meta → GA4 UTMs.</li>
+              </ul>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px; margin-top:12px;">
+                <figure style="margin:0; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:8px;">
+                  <img src="assets/minimalist-july-2026-ads.jpg" alt="Minimalist July 2026 Meta Ad Library evergreen winners" loading="lazy" style="width:100%; border-radius:6px; display:block;" />
+                  <figcaption style="font-family:var(--font-mono); font-size:0.7rem; color:var(--dim); margin-top:6px;">Cohort A · Jul 2026 Evergreen Ads (5+ mos active)</figcaption>
+                </figure>
+                <figure style="margin:0; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:8px;">
+                  <img src="assets/minimalist-dec-2026-ads.png" alt="Minimalist December 2026 Meta Ad Library creator partnership tests" loading="lazy" style="width:100%; border-radius:6px; display:block;" />
+                  <figcaption style="font-family:var(--font-mono); font-size:0.7rem; color:var(--dim); margin-top:6px;">Cohort B · Dec 2026 Creator &amp; Hero SKU Tests</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-foot">
+            <button type="button" class="btn btn-ghost btn-xs toggle-btn" data-target="detail-minimalist" aria-expanded="false">Inspect Details</button>
+            <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--dim);">D2C Audit · 3 Hypotheses</span>
+          </div>
+        </article>
+
+        <!-- 0B. Local Business Google Ads Search Blueprint -->
+        <article class="work-card wide" data-category="google-ads">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center;">
+              <span class="badge badge-lime">Google Ads Search · Blueprint</span>
+              <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--dim);">2 Ad Groups · 14 Keywords · 12 Negatives · Local Lead Gen</span>
+            </div>
+            <h3 class="work-title">Local Dental Clinic (Chandigarh) — Google Ads Search Blueprint</h3>
+            <p class="work-desc">
+              Sample high-intent Google Search campaign blueprint built for a local Chandigarh dental &amp; implant clinic—demonstrating Exact/Phrase keyword silos, negative-keyword waste protection, Responsive Search Ad (RSA) copy, and GA4 call/appointment tracking.
+            </p>
+
+            <div class="funnel-strip">
+              <div class="funnel-step">
+                <small>01 · GEO &amp; AD GROUPS</small>
+                <strong>2 High-Intent Silos</strong>
+                <p>10 km radius (Sector 17/34 Chandigarh): <em>Dental Implants</em> &amp; <em>Root Canal / Emergency Pain</em> split for Quality Score.</p>
+              </div>
+              <div class="funnel-step">
+                <small>02 · KEYWORDS &amp; NEGATIVES</small>
+                <strong>14 Buying + 12 Waste Blockers</strong>
+                <p><code>[dental implant cost chandigarh]</code>, <code>"root canal specialist near me"</code> — excludes <code>free</code>, <code>govt</code>, <code>bds course</code>, <code>jobs</code>, <code>salary</code>.</p>
+              </div>
+              <div class="funnel-step">
+                <small>03 · BIDDING &amp; GA4 EVENTS</small>
+                <strong>Calls + Form Leads</strong>
+                <p>Start Maximize Clicks (₹45 CPC cap) → Target CPA after 30 conversions; GA4 <code>book_appointment</code> + Call Assets.</p>
+              </div>
+            </div>
+
+            <div class="chips">
+              <span class="chip">Google Ads Search</span>
+              <span class="chip">Exact &amp; Phrase Match</span>
+              <span class="chip">Negative Keywords</span>
+              <span class="chip">RSA Copywriting</span>
+              <span class="chip">GA4 Key Events</span>
+            </div>
+
+            <div class="scope-note">
+              <span>Campaign Blueprint (Mock Local Business)</span>
+              Hypothetical Chandigarh clinic build aligned with my Google Ads Search &amp; Measurement (2026) certifications — ready to launch for a local client; zero live spend claimed.
+            </div>
+
+            <div class="drawer-detail" id="detail-search">
+              <strong>Sample Campaign Setup &amp; RSA Copy (Ad Group 1 — Dental Implants):</strong>
+              <ul>
+                <li><strong>Exact &amp; Phrase Keywords:</strong> <code>[dental implants chandigarh]</code>, <code>[dental implant cost chandigarh]</code>, <code>[best implantologist sector 17]</code>, <code>"tooth implant clinic near me"</code>, <code>"painless root canal chandigarh"</code>, <code>[emergency dentist chandigarh]</code>.</li>
+                <li><strong>Negative Keyword List (Prevent Wasted Spend):</strong> <code>free</code>, <code>government</code>, <code>pgimer</code>, <code>bds course</code>, <code>college</code>, <code>syllabus</code>, <code>jobs</code>, <code>vacancy</code>, <code>salary</code>, <code>diy</code>, <code>home remedy</code>, <code>youtube</code>.</li>
+                <li><strong>Responsive Search Ad (RSA):</strong> Headlines: <em>Dental Implants Chandigarh</em> | <em>Book Same-Day Consult</em> | <em>Sector 34 Certified Clinic</em> | <em>Transparent EMI Options</em>. Descriptions: <em>Restore missing teeth with MDS specialists in Chandigarh. Digital X-ray &amp; consult available—call or book online in 60s.</em></li>
+                <li><strong>Extensions &amp; Tracking:</strong> Call Asset, Location Asset (Google Business Profile link), 4 Sitelinks (<em>Implant Pricing, Book Visit, Meet MDS Team, Sector 34 Map</em>) + GA4 <code>tel_click</code> &amp; <code>form_submit</code> conversion tags.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="work-foot">
+            <button type="button" class="btn btn-ghost btn-xs toggle-btn" data-target="detail-search" aria-expanded="false">Inspect Details</button>
+            <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--dim);">Search Blueprint · Local Lead Gen</span>
+          </div>
+        </article>
+
+        <!-- 1. Internship -->
+        <article class="work-card wide" data-category="internship">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center;">
+              <span class="badge badge-lime">Internship · Jun – Aug 2026</span>
+              <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--dim);">Tripple One Solutions, Noida · Mentors: Ms. Sneha &amp; Ms. Hena Nazir</span>
+            </div>
+            <h3 class="work-title">PixelForge Integrated Funnel &amp; D2C Brand Engagement Study</h3>
+            <p class="work-desc">
+              Designed and compared three acquisition strategies (Content-Led 3.85, Ad-Led 3.50, Integrated Funnel 4.45) and built an integrated WordPress + Mailchimp + Meta Ads Manager workflow around PixelForge, paired with an engagement benchmark study of Nykaa, boAt, and Mamaearth.
+            </p>
+
+            <div class="funnel-strip">
+              <div class="funnel-step">
+                <small>01 · OWNED HUB</small>
+                <strong>WordPress Blog</strong>
+                <p>Built destination articles for traffic campaigns &amp; audience capture.</p>
+              </div>
+              <div class="funnel-step">
+                <small>02 · NURTURE</small>
+                <strong>Mailchimp Campaign</strong>
+                <p>2 test subscribers, unsubscribe compliance, Gmail test delivery verified (Draft).</p>
+              </div>
+              <div class="funnel-step">
+                <small>03 · PAID TRAFFIC</small>
+                <strong>Meta Ads 3-Tier Setup</strong>
+                <p>Campaign (PixelForge Promotion) → Ad Set (Gaming Audience) → Ad (Draft).</p>
+              </div>
+            </div>
+
+            <!-- Real Internship Data SVG Charts -->
+            <div class="chart-grid">
+              <div class="chart-panel">
+                <p class="chart-title">Strategy Weighted Score (Out of 5.0)</p>
+                <p class="chart-sub">Author judgement across Cost, Authenticity, Speed, Measurability, Feasibility</p>
+                <svg viewBox="0 0 360 128" width="100%" role="img" aria-label="Weighted strategy score bar chart: Integrated Funnel 4.45, Content-Led 3.85, Ad-Led 3.50">
+                  <text x="4" y="25" fill="#18181b" font-size="12" font-family="Inter, sans-serif" font-weight="600">Integrated (C)</text>
+                  <rect x="122" y="12" width="180" height="16" rx="4" fill="#e4e4e7" />
+                  <rect x="122" y="12" width="160" height="16" rx="4" fill="#0f766e" />
+                  <text x="310" y="25" fill="#0f766e" font-size="12" font-family="JetBrains Mono, monospace" font-weight="700">4.45</text>
+
+                  <text x="4" y="65" fill="#52525b" font-size="12" font-family="Inter, sans-serif">Content-Led (A)</text>
+                  <rect x="122" y="52" width="180" height="16" rx="4" fill="#e4e4e7" />
+                  <rect x="122" y="52" width="138" height="16" rx="4" fill="#71717a" />
+                  <text x="310" y="65" fill="#52525b" font-size="12" font-family="JetBrains Mono, monospace">3.85</text>
+
+                  <text x="4" y="105" fill="#52525b" font-size="12" font-family="Inter, sans-serif">Ad-Led Only (B)</text>
+                  <rect x="122" y="92" width="180" height="16" rx="4" fill="#e4e4e7" />
+                  <rect x="122" y="92" width="126" height="16" rx="4" fill="#a1a1aa" />
+                  <text x="310" y="105" fill="#52525b" font-size="12" font-family="JetBrains Mono, monospace">3.50</text>
+                </svg>
+              </div>
+
+              <div class="chart-panel">
+                <p class="chart-title">Why First-Party Data Matters (Nykaa ER%)</p>
+                <p class="chart-sub">9.5× discrepancy across two third-party analytics providers (20 Oct 2026)</p>
+                <svg viewBox="0 0 360 128" width="100%" role="img" aria-label="Nykaa engagement rate variance: Provider A 0.38 percent vs Provider B 0.04 percent">
+                  <text x="4" y="34" fill="#18181b" font-size="12" font-family="Inter, sans-serif" font-weight="600">Provider A</text>
+                  <rect x="108" y="21" width="190" height="18" rx="4" fill="#e4e4e7" />
+                  <rect x="108" y="21" width="190" height="18" rx="4" fill="#0f766e" />
+                  <text x="306" y="34" fill="#0f766e" font-size="12" font-family="JetBrains Mono, monospace" font-weight="700">0.38%</text>
+
+                  <text x="4" y="76" fill="#52525b" font-size="12" font-family="Inter, sans-serif">Provider B</text>
+                  <rect x="108" y="63" width="190" height="18" rx="4" fill="#e4e4e7" />
+                  <rect x="108" y="63" width="20" height="18" rx="4" fill="#d97706" />
+                  <text x="306" y="76" fill="#b45309" font-size="12" font-family="JetBrains Mono, monospace" font-weight="700">0.04%</text>
+
+                  <text x="4" y="114" fill="#52525b" font-size="12" font-family="Inter, sans-serif">Lesson: Audit formulas; trust GA4 &amp; Ads Manager first.</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="scope-note done">
+              <span>Verified Delivery Scope</span>
+              Mailchimp remained in Draft after Gmail test verification and Meta Ads stayed unpublished — zero live impressions, CTR, or spend metrics are claimed.
+            </div>
+
+            <div class="drawer-detail" id="detail-intern">
+              <strong>Key Insight from Brand Benchmark (Nykaa, boAt, Mamaearth):</strong>
+              <ul>
+                <li>Cross-checked public engagement rates across third-party tools and caught major methodology divergence (Nykaa reported at <strong>0.38%</strong> on one platform vs <strong>0.04%</strong> on another).</li>
+                <li>Takeaway: Treat third-party estimates strictly as context — rely on first-party GA4 &amp; Ads Manager attribution for decisions.</li>
+                <li>Full work documented in a 44-page Chandigarh University report and 14-slide defense deck.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="work-foot">
+            <button type="button" class="btn btn-ghost btn-xs toggle-btn" data-target="detail-intern" aria-expanded="false">Inspect Details</button>
+            <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--dim);">Integrated Score: 4.45 / 5.00</span>
+          </div>
+        </article>
+
+        <!-- 2. AI Marketing Crew -->
+        <article class="work-card" data-category="ai">
+          <div>
+            <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+              <span class="badge badge-lime">Open Source · Dec 2026</span>
+              <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--dim);">Python + CrewAI + Groq</span>
+            </div>
+            <h3 class="work-title">AI Marketing Crew (Multi-Agent Planner)</h3>
+            <p class="work-desc">
+              Sequential two-agent system where a Strategist agent builds personas, pillars, and KPIs, then hands off context to an Instagram Content Creator agent to output a 7-day calendar in ~30 seconds.
+            </p>
+
+            <div class="cli-box">
+              <div><span class="cmd">$</span> crewai run</div>
+              <div>[Agent 1] Senior Strategist → Personas + 3 Pillars</div>
+              <div>[Agent 2] Content Creator → 7-Day Calendar (captions, CTAs, tags)</div>
+              <div><span class="cmd">✓</span> Saved to content_calendar.md (~30s · Groq gpt-oss-120b)</div>
+            </div>
+
+            <div class="scope-note done">
+              <span>Published Open Source</span>
+              First-draft ideation tool, not an autonomous media buyer. Tested on MotoGear &amp; Brew Corner (Chandigarh cafe); outputs require human review before posting.
+            </div>
+
+            <div class="drawer-detail" id="detail-ai">
+              <ul>
+                <li>Built on CrewAI v1.15.52 and Groq API; secrets cleanly excluded via <code>.gitignore</code>.</li>
+                <li>Demonstrates structured prompt engineering and repeatable creative ops workflows for small brands.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="work-foot">
+            <button type="button" class="btn btn-ghost btn-xs toggle-btn" data-target="detail-ai" aria-expanded="false">Inspect Details</button>
+            <a href="https://github.com/Abhimanyu0012/ai-marketing-crew" target="_blank" rel="noopener noreferrer" class="btn btn-lime btn-xs">GitHub Repo ↗</a>
+          </div>
+        </article>
+
+        <!-- 3. MotoGear -->
+        <article class="work-card" data-category="data-ecom">
+          <div>
+            <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+              <span class="badge badge-muted">Prototype · 3 Iterations</span>
+              <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--dim);">E-Commerce CRO</span>
+            </div>
+            <h3 class="work-title">MotoGear — D2C Accessories Storefront</h3>
+            <p class="work-desc">
+              Multi-page single-file e-commerce web prototype built across 3 iterations with Product Detail Pages (PDPs), cart state, and promo code logic to mirror real D2C landing page funnels.
+            </p>
+            <div class="chips">
+              <span class="chip">HTML / CSS / JS</span>
+              <span class="chip">PDP UX</span>
+              <span class="chip">Cart &amp; Promo Codes</span>
+            </div>
+            <div class="scope-note">
+              <span>Honest Scope</span>
+              Local fictional-brand build — not connected to live checkout or hosted on a custom domain yet.
+            </div>
+            <div class="drawer-detail" id="detail-moto">
+              <ul>
+                <li>Used as the primary test brand inside my AI Marketing Crew pipeline to align ad angles with product pages.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="work-foot">
+            <button type="button" class="btn btn-ghost btn-xs toggle-btn" data-target="detail-moto" aria-expanded="false">Inspect Details</button>
+            <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--dim);">Local App</span>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="compact-practicals" aria-label="Additional Academic and Data Practicals">
+        <div>
+          <span class="kicker">Academic Data Practical · Nov 2026</span>
+          <p style="margin:4px 0 0; font-size:0.84rem; color:var(--muted);">
+            <strong style="color:var(--text);">Review Sentiment &amp; SVG Dashboard (Old Pal Dhaba):</strong> Cleaned sample review extract in Python (Pandas, Seaborn) and built an interactive SVG sentiment dashboard with raw-vs-cleaned toggles.
+          </p>
+        </div>
+        <div>
+          <span class="kicker">Coursework Labs · Chandigarh University</span>
+          <p style="margin:4px 0 0; font-size:0.84rem; color:var(--muted);">
+            <strong style="color:var(--text);">SEO, PPC &amp; Compliance Practicals:</strong> On-page SEO audits, Reels hook scripting, 50+ PPC/CRO viva drills, and Indian ad compliance (DPDP Act 2023 &amp; ASCI).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Funnel Diagnostic Sandbox -->
+    <section id="diagnostics">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">02 / Interactive Media Buyer Sandbox</span>
+          <h2>How I Diagnose a Broken Meta Funnel</h2>
+        </div>
+        <p class="sec-sub">Click any symptom below to see how I trace funnel leaks top-to-bottom instead of guessing.</p>
+      </div>
+
+      <div class="diag-shell">
+        <div class="diag-buttons" role="tablist" aria-label="Funnel Scenarios">
+          <button type="button" class="diag-btn active" data-scene="hook">
+            <strong>Symptom 01 · High CPM, Link CTR &lt; 0.8%</strong>
+            <span>Click to inspect diagnosis</span>
+          </button>
+          <button type="button" class="diag-btn" data-scene="lpv">
+            <strong>Symptom 02 · Solid CTR, Low Landing Page Views</strong>
+            <span>Click to inspect diagnosis</span>
+          </button>
+          <button type="button" class="diag-btn" data-scene="cvr">
+            <strong>Symptom 03 · Cheap Clicks, Zero Conversions</strong>
+            <span>Click to inspect diagnosis</span>
+          </button>
+          <button type="button" class="diag-btn" data-scene="hold">
+            <strong>Symptom 04 · Campaign Launched 18 Hours Ago</strong>
+            <span>Click to inspect diagnosis</span>
+          </button>
+        </div>
+
+        <div class="diag-output" id="diagOutput">
+          <div>
+            <span class="kicker" id="diagTag">DIAGNOSIS · CREATIVE HOOK LEAK</span>
+            <h3 id="diagTitle" style="font-family:var(--font-display); margin:8px 0 8px; font-size:1.3rem;">People are scrolling past the ad before reading the offer.</h3>
+            <p id="diagSummary" style="color:var(--muted); margin:0; font-size:0.9rem;">
+              When CTR is weak, changing audience interests rarely fixes it. The creative isn't earning the first 3 seconds of attention.
+            </p>
+          </div>
+          <div class="diag-grid">
+            <div class="diag-box">
+              <small>Metrics to Check</small>
+              <p id="diagMetrics">3-second video hold rate, Thumbstop ratio, Outbound CTR vs All CTR.</p>
+            </div>
+            <div class="diag-box">
+              <small>First Action</small>
+              <p id="diagAction">Keep targeting broad; test 3 new opening hooks/angles (pain point, social proof, direct offer) with identical copy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificates & Credentials -->
+    <section id="credentials">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">03 / Credentials &amp; Education</span>
+          <h2>Certificates &amp; Technical Stack</h2>
+        </div>
+        <p class="sec-sub">Verified Tripple One Solutions internship certificates alongside 2026 Google Ads Search, Measurement, GA4 &amp; HubSpot credentials (Meta Blueprint in progress).</p>
+      </div>
+
+      <div class="ledger-grid">
+        <div class="cert-tile">
+          <div>
+            <span class="kicker">Google · Skillshop</span>
+            <h3>Google Ads Measurement Certification</h3>
+            <p>Issued 14 Dec 2026 (Valid thru 14 Dec 2027) · ID: 203894267 · Conversion tracking setup, attribution modeling, and campaign ROI measurement.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <span class="badge badge-lime">Completed · Verified</span>
+            <a href="https://skillshop.credential.net/7ccbca94-bf71-41da-b51e-a4c100e68d95#acc.bn7crRth" target="_blank" rel="noopener noreferrer" class="btn btn-lime btn-xs">Verify Credential ↗</a>
+          </div>
+        </div>
+
+        <div class="cert-tile">
+          <div>
+            <span class="kicker">Tripple One Solutions</span>
+            <h3>Certificate of Internship</h3>
+            <p>Digital Marketing Intern · 06 Jul – 05 Aug 2026 (Noida, Online). WordPress, Mailchimp &amp; Meta Ads Manager.</p>
+          </div>
+          <span class="badge badge-lime" style="width:fit-content;">Completed · Verified</span>
+        </div>
+
+        <div class="cert-tile">
+          <div>
+            <span class="kicker">Tripple One Solutions</span>
+            <h3>Certificate of Training</h3>
+            <p>Digital Marketing Trainee · 05 Jun – 05 Jul 2026 (Noida, Online). Paid social &amp; content strategy training.</p>
+          </div>
+          <span class="badge badge-lime" style="width:fit-content;">Completed · Verified</span>
+        </div>
+
+        <div class="cert-tile">
+          <div>
+            <span class="kicker">Google · Skillshop</span>
+            <h3>Google Ads Search Certification (2026)</h3>
+            <p>Issued 14 Dec 2026 (Valid thru 14 Dec 2027) · ID: 203898888 · Search campaign architecture, Smart Bidding, RSAs, and keyword strategy.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <span class="badge badge-lime">Completed · Verified</span>
+            <a href="https://skillshop.credential.net/c4c1d66c-56ec-45c9-b403-13554b1aa8b1#acc.vokQ3ma1" target="_blank" rel="noopener noreferrer" class="btn btn-lime btn-xs">Verify Credential ↗</a>
+          </div>
+        </div>
+
+        <div class="cert-tile">
+          <div>
+            <span class="kicker">Google Analytics</span>
+            <h3>Google Analytics Certification (2026)</h3>
+            <p>Issued 14 Dec 2026 (Valid thru 14 Dec 2027) · ID: 203903293 · GA4 properties, events/key events, Explore reports &amp; data-driven attribution.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <span class="badge badge-lime">Completed · Verified</span>
+            <a href="https://skillshop.credential.net/52313d10-47b6-45e1-996d-da4c4d8e1d23#acc.d94PLqpR" target="_blank" rel="noopener noreferrer" class="btn btn-lime btn-xs">Verify Credential ↗</a>
+          </div>
+        </div>
+
+        <div class="cert-tile">
+          <div>
+            <span class="kicker">Meta Blueprint</span>
+            <h3>Meta Ads Foundations</h3>
+            <p>Hands-on 3-tier Traffic structure &amp; 48-hour learning discipline practiced; Meta certification not yet taken.</p>
+          </div>
+          <span class="badge badge-amber" style="width:fit-content;">In Progress</span>
+        </div>
+
+        <div class="cert-tile">
+          <div>
+            <span class="kicker">HubSpot Academy</span>
+            <h3>Email Marketing Certified</h3>
+            <p>Valid 14 Dec 2026 – 12 Jan 2029 · Code: 4af3da07d89249c3af6738eb83ae722b · Segmentation, deliverability, email design &amp; A/B optimization.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <span class="badge badge-lime">Completed · Verified</span>
+            <a href="https://app-na2.hubspot.com/academy/achievements/xm5rp5yf/en/1/abhimanyu-k/email-marketing-certified" target="_blank" rel="noopener noreferrer" class="btn btn-lime btn-xs">Verify Credential ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-2">
+        <div class="panel">
+          <h3>Education</h3>
+          <div class="kv-list">
+            <div class="kv-row"><span>UNIVERSITY</span><span>BBA (Hons.) Digital Marketing · CU (3rd Year)</span></div>
+            <div class="kv-row"><span>CGPA</span><span>7.3 / 10</span></div>
+            <div class="kv-row"><span>CLASS XII</span><span>Kendriya Vidyalaya, Kannur · 87%</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Tools &amp; Skill Split</h3>
+          <div class="chips" style="margin-top:0;">
+            <span class="chip" style="color:var(--lime); border-color:var(--border-lime);">Meta Ads Manager</span>
+            <span class="chip" style="color:var(--lime); border-color:var(--border-lime);">Google Ads Search</span>
+            <span class="chip" style="color:var(--lime); border-color:var(--border-lime);">Google Ads Measurement</span>
+            <span class="chip" style="color:var(--lime); border-color:var(--border-lime);">GA4</span>
+            <span class="chip" style="color:var(--lime); border-color:var(--border-lime);">Mailchimp</span>
+            <span class="chip" style="color:var(--lime); border-color:var(--border-lime);">HubSpot Email Marketing</span>
+            <span class="chip" style="color:var(--lime); border-color:var(--border-lime);">WordPress</span>
+            <span class="chip">Python / Pandas</span>
+            <span class="chip">CrewAI</span>
+            <span class="chip">Canva &amp; Excel</span>
+            <span class="chip">Meta CAPI (Learning)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Campaign Testing Queue + First 30 Days -->
+    <section id="roadmap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">04 / Testing Journal &amp; Agency Plan</span>
+          <h2>Queued Live Tests &amp; First 30 Days</h2>
+        </div>
+      </div>
+
+      <div class="split-2" style="margin-top:0;">
+        <div class="panel" style="border-style:dashed; border-color:var(--border-lime);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0;">Campaign Lab — Next Up</h3>
+            <span class="badge badge-amber">Queued</span>
+          </div>
+          <div class="kv-list">
+            <div class="kv-row"><span>TEST 01 (META)</span><span>Problem-hook vs showcase ad · 48h hold · CTR &amp; LPV focus</span></div>
+            <div class="kv-row"><span>TEST 02 (GOOGLE)</span><span>Exact/phrase Search + negative keywords · Parked until Test 01</span></div>
+            <div class="kv-row"><span>STATUS</span><span style="color:var(--amber);">Zero fake spend — awaiting live personal test budget</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>My First 30 Days at an Agency</h3>
+          <div class="kv-list">
+            <div class="kv-row"><span>WEEK 1</span><span>Audit Pixel/GA4 events, UTMs &amp; past creative winners</span></div>
+            <div class="kv-row"><span>WEEK 2</span><span>Build 3–4 messaging angles &amp; clean naming system</span></div>
+            <div class="kv-row"><span>WEEK 3</span><span>Run isolated A/B tests with strict 48h learning holds</span></div>
+            <div class="kv-row"><span>WEEK 4</span><span>Cut losers on CPA/CTR thresholds &amp; brief next hooks</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="cta-banner">
+        <div>
+          <span class="kicker">05 / Let's Work Together</span>
+          <h2 style="margin-top:8px;">Hiring a hungry Performance Marketing Intern or Junior Buyer?</h2>
+          <p style="color:var(--muted); margin:10px 0 14px; font-size:0.94rem;">
+            Based in Chandigarh · Available for agency internships or entry-level paid social roles (onsite or remote).
+          </p>
+          <div style="font-family:var(--font-mono); font-size:0.84rem;">
+            <div>Email: <a href="mailto:abhimanyu052206@gmail.com" style="color:var(--lime);">abhimanyu052206@gmail.com</a></div>
+            <div style="margin-top:4px;">Phone: <a href="tel:+918075492967" style="color:var(--lime);">+91 80754 92967</a></div>
+          </div>
+          <div id="copyMsg" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--lime); min-height:18px; margin-top:8px;" role="status"></div>
+        </div>
+
+        <div class="cta-buttons">
+          <a href="mailto:abhimanyu052206@gmail.com" class="btn btn-lime">Email Me</a>
+          <button type="button" id="copyEmail" data-email="abhimanyu052206@gmail.com" class="btn btn-ghost">Copy Email</button>
+          <a href="https://wa.me/918075492967" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">WhatsApp</a>
+          <a href="tel:+918075492967" class="btn btn-ghost">Call +91 80754 92967</a>
+          <a href="https://www.linkedin.com/in/abhimanyu-k-117271320/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn</a>
+          <a href="https://github.com/Abhimanyu0012" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <span>Abhimanyu K · BBA (Hons.) Digital Marketing · Chandigarh University</span>
+      <span>Warm Stone, Ink &amp; Forest Teal (#0F766E) · Verified Facts Only</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Mobile Drawer
+      const burger = document.getElementById('burgerBtn');
+      const drawer = document.getElementById('mobileDrawer');
+      if (burger && drawer) {
+        burger.addEventListener('click', () => {
+          const open = drawer.classList.toggle('open');
+          burger.setAttribute('aria-expanded', String(open));
+        });
+        drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+          drawer.classList.remove('open');
+          burger.setAttribute('aria-expanded', 'false');
+        }));
+      }
+
+      // Project Filters
+      const filterBtns = document.querySelectorAll('.pill-filter');
+      const workCards = document.querySelectorAll('.work-card');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const f = btn.dataset.filter;
+          workCards.forEach(c => c.classList.toggle('hidden', !(f === 'all' || c.dataset.category === f)));
+        });
+      });
+
+      // Expandable Case Study Details
+      document.querySelectorAll('.toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.target);
+          if (!target) return;
+          const isOpen = target.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(isOpen));
+          btn.textContent = isOpen ? 'Hide Details' : 'Inspect Details';
+        });
+      });
+
+      // Interactive Funnel Diagnostic Simulator
+      const scenarios = {
+        hook: {
+          tag: 'DIAGNOSIS · CREATIVE HOOK LEAK',
+          title: 'People are scrolling past the ad before reading the offer.',
+          summary: "When CTR is weak, changing audience interests rarely fixes it. The creative isn't earning the first 3 seconds of attention.",
+          metrics: '3-second video hold rate, Thumbstop ratio, Outbound CTR vs All CTR.',
+          action: 'Keep targeting broad; test 3 new opening hooks/angles (pain point, social proof, direct offer) with identical copy.'
+        },
+        lpv: {
+          tag: 'DIAGNOSIS · POST-CLICK DROP-OFF',
+          title: 'Users click the ad, but bounce before the page finishes loading.',
+          summary: 'A large gap between Link Clicks and Landing Page Views usually points to slow mobile page speed or accidental clicks.',
+          metrics: 'LPV / Link Clicks ratio (aim > 75%), mobile page load time, Placement breakdown (Audience Network vs Feed).',
+          action: 'Exclude low-intent placements if needed, compress hero images, and verify GA4 + Pixel fire before scroll.'
+        },
+        cvr: {
+          tag: 'DIAGNOSIS · OFFER / LANDING PAGE MISMATCH',
+          title: 'The ad sells the click, but the landing page fails to close.',
+          summary: 'Cheap CPC with zero leads or purchases means message mismatch, weak social proof, or friction in checkout/form fields.',
+          metrics: 'Add-to-Cart / Lead Form start rate, Bounce rate in GA4, Message consistency from ad headline to H1.',
+          action: 'Align the hero H1 to the winning ad hook, simplify the form/checkout steps, and add clear trust signals above the fold.'
+        },
+        hold: {
+          tag: 'DIAGNOSIS · 48-HOUR LEARNING DISCIPLINE',
+          title: 'Do not touch budgets, bids, or audiences yet.',
+          summary: 'Early metrics in the first 18–24 hours are noisy while Meta explores delivery pockets. Reactive edits reset learning.',
+          metrics: 'Spend pacing and event firing confirmation ONLY (verify Pixel/GA4 Realtime has zero broken links).',
+          action: 'Wait a full 48 hours (unless a link or tracking tag is broken) before evaluating winners vs losers.'
+        }
+      };
+
+      const diagBtns = document.querySelectorAll('.diag-btn');
+      const elTag = document.getElementById('diagTag');
+      const elTitle = document.getElementById('diagTitle');
+      const elSummary = document.getElementById('diagSummary');
+      const elMetrics = document.getElementById('diagMetrics');
+      const elAction = document.getElementById('diagAction');
+
+      diagBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          diagBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const s = scenarios[btn.dataset.scene];
+          if (!s) return;
+          elTag.textContent = s.tag;
+          elTitle.textContent = s.title;
+          elSummary.textContent = s.summary;
+          elMetrics.textContent = s.metrics;
+          elAction.textContent = s.action;
+        });
+      });
+
+      // Copy Email
+      const copyBtn = document.getElementById('copyEmail');
+      const copyMsg = document.getElementById('copyMsg');
+      if (copyBtn && copyMsg) {
+        copyBtn.addEventListener('click', async () => {
+          const email = copyBtn.dataset.email;
+          try {
+            await navigator.clipboard.writeText(email);
+            copyMsg.textContent = 'Copied ' + email + ' to clipboard.';
+          } catch {
+            copyMsg.textContent = 'Email: ' + email;
+          }
+          setTimeout(() => { copyMsg.textContent = ''; }, 3500);
+        });
+      }
+
+      // Active Nav
+      const navLinks = document.querySelectorAll('.nav a');
+      const secs = Array.from(navLinks).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      const onScroll = () => {
+        const y = window.scrollY + 120;
+        let cur = '';
+        secs.forEach(s => { if (s.offsetTop <= y) cur = s.id; });
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // GA4 Custom Portfolio Events (safe guard if blocked)
+      const trackEvent = (name, params) => {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', name, params);
+        }
+      };
+
+      document.querySelectorAll('a[download]').forEach(el => {
+        el.addEventListener('click', () => trackEvent('cv_download', { file_name: 'Abhimanyu_K_CV.pdf' }));
+      });
+
+      document.querySelectorAll('.toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.getAttribute('aria-expanded') === 'true') {
+            trackEvent('case_study_inspect', { project_id: btn.dataset.target || 'unknown' });
+          }
+        });
+      });
+
+      diagBtns.forEach(btn => {
+        btn.addEventListener('click', () => trackEvent('funnel_lab_click', { symptom: btn.dataset.scene || 'unknown' }));
+      });
+
+      document.querySelectorAll('#contact a.btn, #copyEmail, .hero-actions a[target="_blank"]').forEach(el => {
+        el.addEventListener('click', () => {
+          trackEvent('contact_click', { channel: (el.textContent || el.id || 'link').trim() });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
