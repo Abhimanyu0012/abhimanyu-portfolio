@@ -1238,7 +1238,45 @@
           </div>
         </article>
 
-        <!-- 2. AI Marketing Crew -->
+        <!-- 2. Performance Marketing Toolkit -->
+        <article class="work-card" data-category="data-ecom">
+          <div>
+            <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+              <span class="badge badge-lime">Open Source · Dec 2026</span>
+              <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--dim);">Node.js + Browser App</span>
+            </div>
+            <h3 class="work-title">Performance Marketing Toolkit (Unit Econ &amp; Ad-Ops)</h3>
+            <p class="work-desc">
+              Zero-dependency Indian D2C unit economics calculator (RTO &amp; GST-aware break-even ROAS/CPA), client-side Meta/Google CSV diagnostic analyzer, and GA4-clean UTM builder.
+            </p>
+
+            <div class="cli-box">
+              <div><span class="cmd">$</span> node bin/cli.js analyze samples/meta-d2c-simulated.csv --target-cpa 420</div>
+              <div>[Blended] Spend Rs 30,000 → 59 conv · 3.15x ROAS · Rs 508.47 CPA</div>
+              <div>[Flags] 2 scale candidates · 1 creative fatigue · 1 LP leak · 1 48h hold</div>
+              <div><span class="cmd">✓</span> 8/8 unit tests passing (node --test)</div>
+            </div>
+
+            <div class="scope-note done">
+              <span>Honest Scope</span>
+              Built for pre-spend planning and weekly reporting practice. Included sample CSVs and the ₹30,000/mo MotoGear media plan are simulated practice data.
+            </div>
+
+            <div class="drawer-detail" id="detail-toolkit">
+              <ul>
+                <li>Shared UMD engine (<code>src/metrics.js</code>) powers both the Node CLI and the browser app with zero duplicated logic.</li>
+                <li>Generates copy-ready weekly Markdown reports with denominators and attribution caveats.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="work-foot">
+            <button type="button" class="btn btn-ghost btn-xs toggle-btn" data-target="detail-toolkit" aria-expanded="false">Inspect Details</button>
+            <a href="https://github.com/Abhimanyu0012/perf-marketing-toolkit" target="_blank" rel="noopener noreferrer" class="btn btn-lime btn-xs">GitHub Repo ↗</a>
+          </div>
+        </article>
+
+        <!-- 3. AI Marketing Crew -->
         <article class="work-card" data-category="ai">
           <div>
             <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
