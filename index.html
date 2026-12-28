@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abhimanyu K — Performance Marketing, Analytics &amp; MarTech Portfolio</title>
-  <meta name="description" content="3rd-year BBA (Hons.) Digital Marketing student focused on Performance Marketing, Digital Marketing Analytics, SEO &amp; GEO, and Marketing Technology." />
+  <title>Abhimanyu K — Performance Marketing Portfolio</title>
+  <meta name="description" content="3rd-year BBA (Hons.) Digital Marketing student seeking a performance marketing internship. Minimalist Meta Ads teardown, Chandigarh dental Google Search plan, Tripple One internship, and PerfOps." />
   <meta name="author" content="Abhimanyu K" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Abhimanyu K — Performance Marketing, Analytics &amp; MarTech Portfolio" />
-  <meta property="og:description" content="Performance marketing audits, Google &amp; Meta campaign planning, and local-first MarTech products (SocialPulse V1.0.0, PerfOps, AdPulse, RankPulse, AI Marketing Crew)." />
+  <meta property="og:title" content="Abhimanyu K — Performance Marketing Portfolio" />
+  <meta property="og:description" content="3rd-year BBA (Hons.) Digital Marketing portfolio: Meta Ads teardown, Google Search blueprint, internship funnel practice, and D2C unit-economics tools." />
   <meta property="og:url" content="https://abhimanyu0012.github.io/abhimanyu-portfolio/" />
   <meta property="og:image" content="https://abhimanyu0012.github.io/abhimanyu-portfolio/assets/photo.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Abhimanyu K — Performance Marketing &amp; MarTech Portfolio" />
-  <meta name="twitter:description" content="Performance marketing case studies, funnel diagnostics, and 5 Marketing Technology products." />
+  <meta name="twitter:title" content="Abhimanyu K — Performance Marketing Portfolio" />
+  <meta name="twitter:description" content="Meta Ads teardown, Google Search plan, internship funnel practice, and PerfOps." />
   <meta name="twitter:image" content="https://abhimanyu0012.github.io/abhimanyu-portfolio/assets/photo.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2318181B'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23FFFFFF' font-family='Inter,sans-serif' font-size='13' font-weight='700'%3EAK%3C/text%3E%3C/svg%3E" />
@@ -35,6 +36,24 @@
           document.documentElement.setAttribute('data-theme', 'dark');
         }
       } catch (e) {}
+      // GA4 event hooks for resume, contact, and project clicks (uses active Measurement ID once confirmed)
+      const trackEvent = (name, params) => {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', name, params);
+        }
+      };
+      document.querySelectorAll('a[download]').forEach(a => {
+        a.addEventListener('click', () => trackEvent('resume_download', { file: a.getAttribute('href') }));
+      });
+      document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
+        a.addEventListener('click', () => trackEvent('contact_click', { method: 'email_link' }));
+      });
+      document.getElementById('copyEmail')?.addEventListener('click', () => {
+        trackEvent('contact_click', { method: 'copy_email' });
+      });
+      document.querySelectorAll('#work a[target="_blank"], #projects a[target="_blank"]').forEach(a => {
+        a.addEventListener('click', () => trackEvent('project_click', { url: a.href, label: a.textContent.trim() }));
+      });
     })();
   </script>
 
@@ -212,9 +231,11 @@
     .teardown-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 6px; }
     .ad-shots { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 680px) { .ad-shots { grid-template-columns: 1fr 1fr; } }
-    .ad-fig { margin: 0; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; transition: border-color 0.15s ease; }
+    .ad-fig { position: relative; margin: 0; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; transition: border-color 0.15s ease; }
     .ad-fig:hover { border-color: var(--border-strong); }
-    .ad-shot-btn { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; border-radius: 8px; overflow: hidden; }
+    .ad-shot-btn { position: relative; display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; border-radius: 8px; overflow: hidden; }
+    .ad-pin { position: absolute; top: 8px; left: 8px; padding: 2px 8px; border-radius: 999px; background: rgba(24, 24, 27, 0.88); color: #FAFAFA; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; pointer-events: none; }
+    .ad-note { font-size: 0.78rem; color: var(--muted); margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
     .ad-fig img { width: 100%; min-height: 220px; object-fit: cover; border-radius: 8px; display: block; }
     .ad-fig figcaption { font-family: var(--font-mono); font-size: 0.72rem; color: var(--dim); margin-top: 8px; display: flex; justify-content: space-between; gap: 8px; }
 
@@ -445,16 +466,20 @@
           <div class="teardown-grid">
             <div class="ad-shots">
               <figure class="ad-fig">
-                <button type="button" class="ad-shot-btn" data-lightbox-src="assets/minimalist-july-2026-ads.jpg" data-lightbox-caption="Ad Cohort A (Jul 2026): B2G3RDFREE static offer — click to enlarge">
+                <button type="button" class="ad-shot-btn" data-lightbox-src="assets/minimalist-july-2026-ads.jpg" data-lightbox-caption="Ad Cohort A (Jul 2026): Leak #1 Bundle ad routes to single SKU page; Leak #2/#3 offer & social proof buried">
+                  <span class="ad-pin">Leak #1 · Bundle → Single SKU</span>
                   <img src="assets/minimalist-july-2026-ads.jpg" alt="Minimalist July 2026 Meta Ad Library ads" loading="lazy" decoding="async" />
                 </button>
                 <figcaption><span>Ad Cohort A (Jul 2026): B2G3RDFREE static offer</span><span>Click to enlarge ↗</span></figcaption>
+                <div class="ad-note">Annotation: Promises custom bundle in creative, but ad <code>1700335027907222</code> lands on single ₹664 <code>retinoid-2</code> SKU.</div>
               </figure>
               <figure class="ad-fig">
-                <button type="button" class="ad-shot-btn" data-lightbox-src="assets/minimalist-dec-2026-ads.png" data-lightbox-caption="Ad Cohort B (Dec 2026): Creator video tests — click to enlarge">
+                <button type="button" class="ad-shot-btn" data-lightbox-src="assets/minimalist-dec-2026-ads.png" data-lightbox-caption="Ad Cohort B (Dec 2026): Leak #4 Creator ad copy retains raw brief instructions & misses utm_medium">
+                  <span class="ad-pin">Leak #4 · Copy &amp; UTM QA</span>
                   <img src="assets/minimalist-dec-2026-ads.png" alt="Minimalist December 2026 Meta Ad Library creator ads" loading="lazy" decoding="async" />
                 </button>
                 <figcaption><span>Ad Cohort B (Dec 2026): Creator video tests</span><span>Click to enlarge ↗</span></figcaption>
+                <div class="ad-note">Annotation: Ad <code>2137879566867583</code> ships raw hashtag instructions in primary text and omits <code>utm_medium</code>.</div>
               </figure>
             </div>
 
@@ -502,7 +527,8 @@
             <ul>
               <li><strong>Exact &amp; Phrase Keywords:</strong> <code>[dental implants chandigarh]</code>, <code>[dental implant cost chandigarh]</code>, <code>[best implantologist sector 17]</code>, <code>"tooth implant clinic near me"</code>, <code>"painless root canal chandigarh"</code>, <code>[emergency dentist chandigarh]</code>.</li>
               <li><strong>All 12 Negative Keywords:</strong> <code>free</code>, <code>government</code>, <code>pgimer</code>, <code>bds course</code>, <code>college</code>, <code>syllabus</code>, <code>jobs</code>, <code>vacancy</code>, <code>salary</code>, <code>diy</code>, <code>home remedy</code>, <code>youtube</code>.</li>
-              <li><strong>RSA &amp; Extensions:</strong> Sector 34 certified clinic headlines + Call Asset, Location Asset, and 4 Sitelinks. (Mock plan — never launched.)</li>
+              <li><strong>RSA &amp; Extensions:</strong> Sector 34 certified clinic headlines + Call Asset, Location Asset, and 4 Sitelinks.</li>
+              <li><strong>Limitations:</strong> Proposed mock Search plan only — never launched, so there are zero live impressions, CPC, or conversion results.</li>
             </ul>
           </div>
 
@@ -525,7 +551,7 @@
           <div class="four-lines">
             <div class="line-box"><small>Problem</small><p>Needed a connected blog, email, and paid-traffic setup for a sample gaming brand (PixelForge) without a paid ad card.</p></div>
             <div class="line-box"><small>What I Did</small><p>Built a WordPress blog, set up a Mailchimp email campaign (tested on 2 Gmail accounts), and drafted a 3-tier Meta Traffic campaign.</p></div>
-            <div class="line-box"><small>What I Found</small><p>Checking Nykaa across two public analytics sites gave 0.38% vs. 0.04% engagement—showing why third-party tools cannot replace GA4.</p></div>
+            <div class="line-box"><small>What I Found</small><p>Two public social-analytics sites reported very different engagement rates, possibly due to different calculation methods, so I check the method before quoting a third-party figure.</p></div>
             <div class="line-box"><small>Test Next</small><p>Publish the Meta ad set with UTM tags and track real email signups from WordPress in GA4.</p></div>
           </div>
 
@@ -562,7 +588,7 @@
           <div class="drawer-detail" id="detail-toolkit">
             <ul>
               <li>Runs locally in your browser with saved calculation history (no login or ad-account upload needed).</li>
-              <li>Included sample CSVs are simulated practice data.</li>
+              <li><strong>Limitations:</strong> Included sample CSVs are simulated practice data; requires manual Meta/Google CSV exports for real account metrics.</li>
             </ul>
           </div>
 
@@ -976,6 +1002,24 @@
         lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
       }
+      // GA4 event hooks for resume, contact, and project clicks (uses active Measurement ID once confirmed)
+      const trackEvent = (name, params) => {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', name, params);
+        }
+      };
+      document.querySelectorAll('a[download]').forEach(a => {
+        a.addEventListener('click', () => trackEvent('resume_download', { file: a.getAttribute('href') }));
+      });
+      document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
+        a.addEventListener('click', () => trackEvent('contact_click', { method: 'email_link' }));
+      });
+      document.getElementById('copyEmail')?.addEventListener('click', () => {
+        trackEvent('contact_click', { method: 'copy_email' });
+      });
+      document.querySelectorAll('#work a[target="_blank"], #projects a[target="_blank"]').forEach(a => {
+        a.addEventListener('click', () => trackEvent('project_click', { url: a.href, label: a.textContent.trim() }));
+      });
     })();
   </script>
 </body>
