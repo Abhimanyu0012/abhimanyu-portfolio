@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Marketing Crew — Engineering Case Study | Abhimanyu K</title>
+  <meta name="description" content="Engineering case study of AI Marketing Crew: an evidence-backed, governance-gated marketing workflow built with Python, CrewAI, Groq/LiteLLM, Pydantic v2, Starlette, and a zero-build local dashboard." />
+  <meta name="author" content="Abhimanyu K" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2318181B'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23FFFFFF' font-family='Inter,sans-serif' font-size='13' font-weight='700'%3EAK%3C/text%3E%3C/svg%3E" />
+
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('ak_portfolio_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #FAFAFA;
+      --surface: #FFFFFF;
+      --surface-2: #F4F4F5;
+      --border: #E4E4E7;
+      --border-strong: rgba(24, 24, 27, 0.35);
+      --text: #18181B;
+      --muted: #52525B;
+      --dim: #71717A;
+      --accent: #18181B;
+      --accent-soft: rgba(24, 24, 27, 0.06);
+      --emerald: #15803D;
+      --emerald-soft: rgba(21, 128, 61, 0.09);
+      --amber: #B45309;
+      --amber-soft: rgba(180, 83, 9, 0.10);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    :root[data-theme="dark"] {
+      --bg: #09090B;
+      --surface: #141417;
+      --surface-2: #1E1E22;
+      --border: #27272A;
+      --border-strong: rgba(250, 250, 250, 0.35);
+      --text: #FAFAFA;
+      --muted: #A1A1AA;
+      --dim: #71717A;
+      --accent: #FAFAFA;
+      --accent-soft: rgba(250, 250, 250, 0.09);
+      --emerald: #4ADE80;
+      --emerald-soft: rgba(74, 222, 128, 0.12);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .back-link:hover { color: var(--text); }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn:hover { border-color: var(--border-strong); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--dim);
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .lead {
+      margin: 0 0 22px;
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .chip {
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .chip-warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .chip-ok {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    section {
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+      letter-spacing: -0.015em;
+    }
+    h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+    }
+    p { margin: 0 0 14px; color: var(--muted); max-width: 72ch; }
+    ul { margin: 0 0 12px; padding-left: 20px; color: var(--muted); max-width: 72ch; }
+    li { margin-bottom: 6px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin: 14px 0 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card p { font-size: 0.9rem; margin: 0; }
+    .stat-num {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+    .pipeline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 14px 0 18px;
+    }
+    .stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .arrow { color: var(--dim); font-size: 0.9rem; }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      overflow-x: auto;
+    }
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      min-width: 640px;
+      display: block;
+    }
+
+    .callout {
+      background: var(--amber-soft);
+      border-left: 3px solid var(--amber);
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .shots {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    figure {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    figcaption {
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--dim);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2, .shots { grid-template-columns: 1fr; }
+      .container { padding: 28px 18px 60px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="../index.html">← Back to Portfolio</a>
+      <div class="top-actions">
+        <button type="button" class="btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+        <a class="btn btn-primary" href="https://github.com/Abhimanyu0012/ai-marketing-crew" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div style="padding-bottom: 24px;">
+      <span class="kicker">Engineering Case Study · Phases 0–9</span>
+      <h1>AI Marketing Crew</h1>
+      <p class="lead">
+        An evidence-backed, governance-gated marketing workflow that turns structured brand briefs into market research, strategy, multi-channel campaign drafts, deterministic KPI analytics, and redacted Markdown reports — run privately as a local demo.
+      </p>
+      <div class="meta-bar">
+        <span class="chip chip-ok">CI 83/83 Passing</span>
+        <span class="chip chip-warn">Private Local Demo · Not Hosted SaaS</span>
+        <span class="chip">Python 3.10–3.13</span>
+        <span class="chip">CrewAI · LiteLLM (Groq)</span>
+        <span class="chip">Pydantic v2</span>
+        <span class="chip">Starlette · Uvicorn</span>
+        <span class="chip">Zero-Build HTML/CSS/JS</span>
+        <span class="chip">Docker · GitHub Actions</span>
+      </div>
+      <div class="top-actions">
+        <a class="btn btn-primary" href="https://github.com/Abhimanyu0012/ai-marketing-crew" target="_blank" rel="noopener noreferrer">View Source on GitHub ↗</a>
+        <a class="btn" href="#architecture">Jump to Architecture ↓</a>
+      </div>
+    </div>
+
+    <section id="problem">
+      <h2>1. Problem</h2>
+      <p>
+        Raw LLM prompts make it easy to generate marketing calendars quickly, but unsafe to ship them for real brands. Without structure and verification, generated copy routinely fabricates prices, discounts, stock levels, testimonials, or safety claims — and leaves no audit trail showing which source supported a recommendation or who approved it.
+      </p>
+      <p>
+        I built AI Marketing Crew to explore what a disciplined marketing workflow looks like: separating research evidence from assumptions, flagging unverified claims with explicit <code>[VERIFY ...]</code> placeholders, blocking approval when mandatory quality gates fail, and keeping every demo output clearly labelled as illustrative rather than live client performance.
+      </p>
+    </section>
+
+    <section id="built">
+      <h2>2. What I Built</h2>
+      <p>A modular 9-phase Python platform with a sequential CrewAI pipeline, a workspace-isolated Starlette API, and a 7-section local web dashboard (<code>/demo</code>) that works offline with seeded fixtures:</p>
+      <div class="pipeline" aria-label="End-to-end marketing workflow">
+        <span class="stage">Brief</span><span class="arrow">→</span>
+        <span class="stage">Research</span><span class="arrow">→</span>
+        <span class="stage">Strategy</span><span class="arrow">→</span>
+        <span class="stage">Campaign Studio</span><span class="arrow">→</span>
+        <span class="stage">Governance</span><span class="arrow">→</span>
+        <span class="stage">Analytics</span><span class="arrow">→</span>
+        <span class="stage">Export</span>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Research &amp; Strategy (Phases 2–3)</h3>
+          <p>Evidence ingestion, deduplication, invalid-reference reporting, and controlled numeric/negation conflict detection feed an evidence-linked strategist gated by <code>require_approved_research</code>.</p>
+        </article>
+        <article class="card">
+          <h3>Campaign Studio (Phase 6)</h3>
+          <p>Builds multi-channel packages around the 7-day calendar with structured creative variants, simulated budget splits, and <code>ready_to_publish=False</code> enforced by default.</p>
+        </article>
+        <article class="card">
+          <h3>Governance &amp; Approvals (Phase 4)</h3>
+          <p>Evaluates 8 dimensions alongside factual completeness, tracks unresolved <code>[VERIFY ...]</code> placeholders, and records actor, reason, and timestamp for every valid state transition.</p>
+        </article>
+        <article class="card">
+          <h3>Analytics &amp; Export (Phase 5 &amp; Demo)</h3>
+          <p>Deterministic CSV/JSON KPI math (CTR, CPC, CPM, CPA, CVR, ROAS, CPL, AOV, Frequency) with data-quality flags, plus read-only Markdown export with secret redaction.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>3. Architecture</h2>
+      <p>
+        All core modules remain independent of web frameworks so both the CrewAI CLI and the Starlette ASGI API consume the same public interfaces. Storage sits behind <code>WorkspaceRepository</code>, currently implemented with atomic per-workspace JSON files (<code>LocalJsonRepository</code>).
+      </p>
+      <div class="diagram-box" role="img" aria-label="Architecture diagram showing Local Demo Dashboard connecting to Starlette ASGI API, Auth and Workspace Guard, Phase 1 to 6 core modules, LocalJsonRepository, and Markdown export">
+        <svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.65" />
+            </marker>
+          </defs>
+          <g font-family="Inter, sans-serif" font-size="12" fill="currentColor">
+            <!-- Entrypoints -->
+            <rect x="20" y="34" width="180" height="58" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)" />
+            <text x="110" y="59" text-anchor="middle" font-weight="700">Local Demo UI (/demo)</text>
+            <text x="110" y="77" text-anchor="middle" font-size="10.5" opacity="0.72">7 sections · Dark/Light</text>
+
+            <rect x="20" y="122" width="180" height="58" rx="10" fill="var(--surface-2)" stroke="var(--border)" />
+            <text x="110" y="147" text-anchor="middle" font-weight="700">CrewAI CLI</text>
+            <text x="110" y="165" text-anchor="middle" font-size="10.5" opacity="0.72">crewai run (Groq key)</text>
+
+            <rect x="20" y="210" width="180" height="58" rx="10" fill="var(--surface-2)" stroke="var(--border)" />
+            <text x="110" y="235" text-anchor="middle" font-weight="700">Demo Seeder</text>
+            <text x="110" y="253" text-anchor="middle" font-size="10.5" opacity="0.72">demo_seed.py (offline)</text>
+
+            <!-- API -->
+            <rect x="255" y="34" width="185" height="90" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)" />
+            <text x="347" y="59" text-anchor="middle" font-weight="700">Starlette ASGI API</text>
+            <text x="347" y="77" text-anchor="middle" font-size="10.5" opacity="0.72">18 routes · Uvicorn</text>
+            <text x="347" y="96" text-anchor="middle" font-size="10.5" opacity="0.72">API_KEY auth + Workspace</text>
+            <text x="347" y="111" text-anchor="middle" font-size="10.5" opacity="0.72">guard + redact_secrets()</text>
+
+            <!-- Core Workflow -->
+            <rect x="495" y="24" width="170" height="244" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)" />
+            <text x="580" y="48" text-anchor="middle" font-weight="700">Core Modules (P1–P6)</text>
+            <text x="580" y="74" text-anchor="middle" font-size="11" opacity="0.82">P1: Schemas &amp; Providers</text>
+            <text x="580" y="102" text-anchor="middle" font-size="11" opacity="0.82">P2: Market Intelligence</text>
+            <text x="580" y="130" text-anchor="middle" font-size="11" opacity="0.82">P3: Strategist</text>
+            <text x="580" y="158" text-anchor="middle" font-size="11" opacity="0.82">P4: Governance &amp; Gates</text>
+            <text x="580" y="186" text-anchor="middle" font-size="11" opacity="0.82">P5: Analytics Engine</text>
+            <text x="580" y="214" text-anchor="middle" font-size="11" opacity="0.82">P6: Campaign Studio</text>
+            <text x="580" y="246" text-anchor="middle" font-size="10" opacity="0.65">Framework-independent</text>
+
+            <!-- Right column: Storage & Export -->
+            <rect x="705" y="54" width="138" height="90" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)" />
+            <text x="774" y="80" text-anchor="middle" font-weight="700">Repository</text>
+            <text x="774" y="98" text-anchor="middle" font-size="10.5" opacity="0.72">LocalJsonRepository</text>
+            <text x="774" y="114" text-anchor="middle" font-size="10" opacity="0.65">outputs/workspaces/</text>
+            <text x="774" y="130" text-anchor="middle" font-size="10" opacity="0.65">atomic writes</text>
+
+            <rect x="705" y="176" width="138" height="72" rx="10" fill="var(--surface-2)" stroke="var(--border)" />
+            <text x="774" y="202" text-anchor="middle" font-weight="700">Report Export</text>
+            <text x="774" y="220" text-anchor="middle" font-size="10.5" opacity="0.72">GET /v1/export/{id}</text>
+            <text x="774" y="236" text-anchor="middle" font-size="10" opacity="0.65">Redacted Markdown</text>
+
+            <!-- Connectors -->
+            <line x1="200" y1="63" x2="251" y2="63" stroke="currentColor" stroke-width="1.5" opacity="0.55" marker-end="url(#arr)" />
+            <line x1="440" y1="79" x2="491" y2="79" stroke="currentColor" stroke-width="1.5" opacity="0.55" marker-end="url(#arr)" />
+            <line x1="200" y1="151" x2="491" y2="151" stroke="currentColor" stroke-width="1.5" opacity="0.4" stroke-dasharray="4 3" marker-end="url(#arr)" />
+            <line x1="200" y1="239" x2="701" y2="122" stroke="currentColor" stroke-width="1.5" opacity="0.4" stroke-dasharray="4 3" marker-end="url(#arr)" />
+            <line x1="665" y1="99" x2="701" y2="99" stroke="currentColor" stroke-width="1.5" opacity="0.55" marker-end="url(#arr)" />
+            <line x1="665" y1="212" x2="701" y2="212" stroke="currentColor" stroke-width="1.5" opacity="0.55" marker-end="url(#arr)" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section id="decisions">
+      <h2>4. Key Technical Decisions</h2>
+      <ul>
+        <li><strong>Pydantic v2 domain models:</strong> Strict validation for briefs, evidence records, strategy decisions, and workflow runs so malformed payloads fail clearly instead of silently degrading.</li>
+        <li><strong>CrewAI + Groq/LiteLLM provider architecture:</strong> Dependency injection for LLM, research, and storage providers with bounded retries, timeouts, and secret masking — allowing offline mocked tests without live API credits.</li>
+        <li><strong>Evidence references &amp; conflict detection:</strong> Claims keep explicit IDs, sources, and classifications; invalid references are surfaced instead of discarded, and numeric/negation conflicts distinguish matching vs. different contexts.</li>
+        <li><strong>Deterministic evaluation &amp; governance gates:</strong> High content-quality scores never override failed factual or evidence gates. Approval transitions use an explicit state machine and log actor, reason, and timestamp.</li>
+        <li><strong><code>LocalJsonRepository</code> abstraction:</strong> Atomic temp-file writes and workspace path guards keep local demos self-contained while preserving a clean boundary for a future PostgreSQL implementation.</li>
+        <li><strong>Starlette API &amp; zero-build frontend:</strong> Static HTML, CSS, and vanilla JavaScript served directly by Starlette avoids Node toolchain bloat and keeps local startup down to three Python commands.</li>
+        <li><strong>Authentication &amp; security safeguards:</strong> Constant-time <code>API_KEY</code> comparison (<code>hmac.compare_digest</code>), strict <code>X-Workspace-Id</code> regex validation, <code>redact_secrets()</code> across errors and exports, plus standalone SSRF URL and prompt-injection helper checks in <code>security.py</code>.</li>
+      </ul>
+    </section>
+
+    <section id="results">
+      <h2>5. Engineering Results</h2>
+      <div class="callout">
+        <strong>Note:</strong> The numbers below are <strong>software verification and engineering outcomes</strong> — not live client marketing performance or campaign ROI.
+      </div>
+      <div class="grid-stats">
+        <div class="card"><div class="stat-num">HTTP 400</div><div class="stat-label">Invalid direct <code>APPROVED</code> transition blocked by failed gates</div></div>
+        <div class="card"><div class="stat-num">6 / 0</div><div class="stat-label">Idempotent seeder: 6 records created on run 1, 0 duplicates on run 2</div></div>
+        <div class="card"><div class="stat-num">8 rows</div><div class="stat-label">Sample INR analytics CSV imported with 0 parsing issues</div></div>
+        <div class="card"><div class="stat-num">83 / 83</div><div class="stat-label">Committed CI tests passed after Phase 9 merge</div></div>
+        <div class="card"><div class="stat-num">90 / 90</div><div class="stat-label">Local test snapshot (83 committed + 7 untracked smoke tests)</div></div>
+      </div>
+    </section>
+
+    <section id="testing">
+      <h2>6. Testing &amp; Verification</h2>
+      <ul>
+        <li><strong>GitHub Actions run:</strong> <code>52362178131</code> (post-merge push CI on <code>feat/phase-8-production-readiness</code>) — <strong>completed / success</strong>.</li>
+        <li><strong>Verified merge commit:</strong> <code>e3002725d4f2cb3c64813397d99cbd48c13fac82</code> (PR #2 merged on top of PR #1).</li>
+        <li><strong>CI test suite:</strong> <strong>83/83 passed</strong> in <code>3.133s</code> on <code>ubuntu-latest</code> (Python 3.12, offline/mocked, no API keys required).</li>
+        <li><strong>Local test snapshot:</strong> <strong>90/90 passed</strong> (includes 7 additional untracked smoke tests in <code>tests/test_platform_phases.py</code>), plus clean <code>compileall</code> and <code>git diff --check</code>.</li>
+      </ul>
+    </section>
+
+    <section id="screenshots">
+      <h2>7. Local Dashboard Screenshots</h2>
+      <p>
+        Genuine headless Chrome captures of the Phase 9 dark-theme dashboard served locally at <code>http://127.0.0.1:8000/demo</code>. Light-theme and <code>390×844</code> mobile screenshots are not committed yet; both remain documented as manual checks rather than fabricated captures.
+      </p>
+      <div class="shots">
+        <figure>
+          <img src="../assets/ai-marketing-crew/dashboard-desktop-1440px.png" alt="AI Marketing Crew local demo dashboard at 1440px desktop width showing Overview KPIs, project section-readiness pills, and governance activity" loading="lazy" />
+          <figcaption><strong>Desktop (1440×900, Dark):</strong> Overview with workspace KPIs, clickable section-readiness pills, and formatted UTC governance activity.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/ai-marketing-crew/dashboard-tablet-768px.png" alt="AI Marketing Crew local demo dashboard at 768px tablet width showing responsive KPI cards and collapsible navigation trigger" loading="lazy" />
+          <figcaption><strong>Tablet (768×1024, Dark):</strong> Responsive card wrap, full-width project selector, and mobile drawer toggle.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="limitations">
+      <h2>8. Limitations</h2>
+      <ul>
+        <li><strong>Private local demo only:</strong> Not a hosted, cloud-deployed, or multi-tenant SaaS application.</li>
+        <li><strong>No PostgreSQL persistence:</strong> Uses workspace-isolated local JSON files (<code>LocalJsonRepository</code>).</li>
+        <li><strong>Analytics imports are not persisted:</strong> <code>LocalJsonRepository.ALLOWED_COLLECTIONS</code> excludes <code>analytics</code>, so CSVs are imported and analyzed on demand only.</li>
+        <li><strong>No automatic publishing:</strong> No live Meta, Google Ads, or Instagram publishing integrations exist.</li>
+        <li><strong>Sample analytics are simulated:</strong> Preloaded rows are <code>[SAMPLE]</code> synthetic INR data, not actual client performance.</li>
+        <li><strong>Environment-unverified checks:</strong> Docker image build/Compose execution and live Groq API / <code>crewai run</code> were not verified in this environment (no local Docker CLI or <code>GROQ_API_KEY</code>).</li>
+        <li><strong>Optional FastAPI wrapper parity:</strong> <code>create_app()</code> exposes only the original Phase 7 routes, not the newer Starlette <code>/demo</code>, <code>/v1/workspace/summary</code>, <code>/v1/demo/sample-csv</code>, or <code>/v1/export/{project_id}</code> routes.</li>
+      </ul>
+    </section>
+
+    <section id="next">
+      <h2>9. What's Next (Planned Future Work)</h2>
+      <p>None of the items below are implemented today — they represent the next steps to evolve this local demo toward a hosted product:</p>
+      <ul>
+        <li>PostgreSQL persistence with SQLAlchemy and Alembic implementing the existing <code>WorkspaceRepository</code> interface.</li>
+        <li>Persisted analytics collection with trend, period-over-period, and anomaly views inside the dashboard.</li>
+        <li>Multi-user authentication, RBAC, mandatory <code>API_KEY</code> enforcement when <code>APP_ENV=production</code>, rate limiting, and CORS policies.</li>
+        <li>Structured monitoring/observability and wiring <code>security.py</code> helpers into outbound HTTP fetchers.</li>
+        <li>Verified Docker runtime build and a live, redacted Groq execution walkthrough.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>Abhimanyu K · Performance Marketing &amp; AI Workflow Portfolio</span>
+      <a class="back-link" href="../index.html">← Return to Homepage</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('themeToggle');
+      function sync() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      }
+      sync();
+      btn.addEventListener('click', function () {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          try { localStorage.setItem('ak_portfolio_theme', 'light'); } catch (e) {}
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          try { localStorage.setItem('ak_portfolio_theme', 'dark'); } catch (e) {}
+        }
+        sync();
+      });
+    })();
+  </script>
+</body>
+</html>
