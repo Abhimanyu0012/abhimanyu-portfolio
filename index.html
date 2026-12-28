@@ -36,24 +36,6 @@
           document.documentElement.setAttribute('data-theme', 'dark');
         }
       } catch (e) {}
-      // GA4 event hooks for resume, contact, and project clicks (uses active Measurement ID once confirmed)
-      const trackEvent = (name, params) => {
-        if (typeof window.gtag === 'function') {
-          window.gtag('event', name, params);
-        }
-      };
-      document.querySelectorAll('a[download]').forEach(a => {
-        a.addEventListener('click', () => trackEvent('resume_download', { file: a.getAttribute('href') }));
-      });
-      document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
-        a.addEventListener('click', () => trackEvent('contact_click', { method: 'email_link' }));
-      });
-      document.getElementById('copyEmail')?.addEventListener('click', () => {
-        trackEvent('contact_click', { method: 'copy_email' });
-      });
-      document.querySelectorAll('#work a[target="_blank"], #projects a[target="_blank"]').forEach(a => {
-        a.addEventListener('click', () => trackEvent('project_click', { url: a.href, label: a.textContent.trim() }));
-      });
     })();
   </script>
 
@@ -551,7 +533,7 @@
           <div class="four-lines">
             <div class="line-box"><small>Problem</small><p>Needed a connected blog, email, and paid-traffic setup for a sample gaming brand (PixelForge) without a paid ad card.</p></div>
             <div class="line-box"><small>What I Did</small><p>Built a WordPress blog, set up a Mailchimp email campaign (tested on 2 Gmail accounts), and drafted a 3-tier Meta Traffic campaign.</p></div>
-            <div class="line-box"><small>What I Found</small><p>Two public social-analytics sites reported very different engagement rates, possibly due to different calculation methods, so I check the method before quoting a third-party figure.</p></div>
+            <div class="line-box"><small>What I Found</small><p>For Nykaa, two public social-analytics sites reported very different engagement rates, possibly due to different calculation methods, so I check the method before quoting a third-party figure.</p></div>
             <div class="line-box"><small>Test Next</small><p>Publish the Meta ad set with UTM tags and track real email signups from WordPress in GA4.</p></div>
           </div>
 
@@ -1002,23 +984,33 @@
         lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
       }
-      // GA4 event hooks for resume, contact, and project clicks (uses active Measurement ID once confirmed)
+      // Single delegated GA4 event listener (G-SQ1JVLS7HF)
       const trackEvent = (name, params) => {
         if (typeof window.gtag === 'function') {
           window.gtag('event', name, params);
         }
       };
-      document.querySelectorAll('a[download]').forEach(a => {
-        a.addEventListener('click', () => trackEvent('resume_download', { file: a.getAttribute('href') }));
-      });
-      document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
-        a.addEventListener('click', () => trackEvent('contact_click', { method: 'email_link' }));
-      });
-      document.getElementById('copyEmail')?.addEventListener('click', () => {
-        trackEvent('contact_click', { method: 'copy_email' });
-      });
-      document.querySelectorAll('#work a[target="_blank"], #projects a[target="_blank"]').forEach(a => {
-        a.addEventListener('click', () => trackEvent('project_click', { url: a.href, label: a.textContent.trim() }));
+      document.addEventListener('click', (e) => {
+        const copyBtnEl = e.target.closest('#copyEmail');
+        if (copyBtnEl) {
+          trackEvent('contact_click', { event_category: 'contact', contact_method: 'copy_email', link_location: 'contact' });
+          return;
+        }
+        const a = e.target.closest('a[href]');
+        if (!a) return;
+        const href = a.getAttribute('href') || '';
+        const sec = a.closest('section')?.id || 'hero';
+        if (a.hasAttribute('download')) {
+          trackEvent('resume_click', { event_category: 'resume', link_location: sec, file: href });
+        } else if (href.startsWith('mailto:') || /linkedin\.com|github\.com\/Abhimanyu0012\/?$/i.test(href)) {
+          const method = href.startsWith('mailto:') ? 'email_link' : (/linkedin/i.test(href) ? 'linkedin' : 'github');
+          trackEvent('contact_click', { event_category: 'contact', contact_method: method, link_location: sec });
+        } else if (a.closest('#work, #projects') && a.target === '_blank') {
+          const card = a.closest('article');
+          const proj = card?.querySelector('h3')?.textContent?.trim() || 'Project';
+          const kind = /github\.com/i.test(href) ? 'github' : 'live_demo';
+          trackEvent('project_click', { event_category: 'portfolio_project', project_name: proj, link_type: kind, link_url: a.href });
+        }
       });
     })();
   </script>
