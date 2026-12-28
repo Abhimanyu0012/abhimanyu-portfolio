@@ -209,13 +209,21 @@
     .line-box p { margin: 0; font-size: 0.86rem; color: var(--muted); }
 
     /* Minimalist Side-by-Side Ad vs Landing Page Leaks */
-    .teardown-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 4px; }
-    @media (min-width: 820px) { .teardown-grid { grid-template-columns: 1.15fr 0.85fr; } }
-    .ad-shots { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 520px) { .ad-shots { grid-template-columns: 1fr 1fr; } }
-    .ad-fig { margin: 0; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 8px; }
-    .ad-fig img { width: 100%; border-radius: 8px; display: block; }
-    .ad-fig figcaption { font-family: var(--font-mono); font-size: 0.7rem; color: var(--dim); margin-top: 6px; }
+    .teardown-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 6px; }
+    .ad-shots { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 680px) { .ad-shots { grid-template-columns: 1fr 1fr; } }
+    .ad-fig { margin: 0; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; transition: border-color 0.15s ease; }
+    .ad-fig:hover { border-color: var(--border-strong); }
+    .ad-shot-btn { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; border-radius: 8px; overflow: hidden; }
+    .ad-fig img { width: 100%; min-height: 220px; object-fit: cover; border-radius: 8px; display: block; }
+    .ad-fig figcaption { font-family: var(--font-mono); font-size: 0.72rem; color: var(--dim); margin-top: 8px; display: flex; justify-content: space-between; gap: 8px; }
+
+    /* Image Lightbox */
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 90; background: rgba(9, 9, 11, 0.88); padding: 20px; align-items: center; justify-content: center; }
+    .lightbox.open { display: flex; }
+    .lightbox-box { position: relative; max-width: 1040px; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .lightbox-box img { width: 100%; max-height: 80vh; object-fit: contain; display: block; border-radius: 8px; }
+    .lightbox-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; font-size: 0.82rem; color: var(--muted); }
 
     .lp-leak-board { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 9px; }
     .lp-leak-board h4 { margin: 0 0 2px; font-size: 0.9rem; font-family: var(--font-display); }
@@ -249,8 +257,17 @@
     .cs-box small { display: block; font-family: var(--font-mono); font-size: 0.69rem; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
     .cs-box p { margin: 0; font-size: 0.84rem; color: var(--muted); }
 
-    /* Side Projects Compact List */
+    /* Compact Secondary Projects Grid */
     .side-projects { margin-top: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+    .proj-mini-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 680px) { .proj-mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .proj-mini-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .proj-mini-card h3 { margin: 0 0 4px; font-size: 0.96rem; font-family: var(--font-display); }
+    .proj-mini-card p { margin: 0; font-size: 0.83rem; color: var(--muted); }
+    .proj-mini-links { display: flex; gap: 10px; font-size: 0.8rem; font-weight: 500; }
     .side-projects h3 { font-family: var(--font-display); margin: 0 0 10px; font-size: 1rem; }
     .sp-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; font-size: 0.86rem; }
     .sp-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
@@ -322,12 +339,10 @@
       </a>
 
       <nav class="nav" aria-label="Main navigation">
-        <a href="#work">Case Studies</a>
-        <a href="#featured">Featured Project</a>
-        <a href="projects.html">Projects</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#credentials">Credentials</a>
+        <a href="#work">Work</a>
+        <a href="#diagnostics">Funnel Lab</a>
+        <a href="#credentials">Certificates</a>
+        <a href="#roadmap">Next Test</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -340,12 +355,10 @@
     </div>
 
     <div class="drawer" id="mobileDrawer">
-      <a href="#work">Case Studies</a>
-      <a href="#featured">Featured Project</a>
-      <a href="projects.html">Projects</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#credentials">Credentials</a>
+      <a href="#work">Work</a>
+      <a href="#diagnostics">Funnel Lab</a>
+      <a href="#credentials">Certificates</a>
+      <a href="#roadmap">Next Test</a>
       <a href="#contact">Contact</a>
     </div>
   </header>
@@ -362,23 +375,15 @@
               Seeking Performance Marketing Internship
             </div>
             <h1>
-              Performance Marketing, Analytics, SEO/GEO &amp; <span class="hl">Marketing Technology.</span>
+              3rd-year BBA (Hons.) student seeking a <span class="hl">performance marketing internship.</span>
             </h1>
             <p class="hero-copy">
-              3rd-year BBA (Hons.) Digital Marketing student at Chandigarh University. I audit paid funnels, plan Meta and Google campaigns, and build local-first marketing tools to verify unit economics, SEO opportunities, and reporting workflows.
+              I audit funnels, plan Meta and Google campaigns, and build tools to check the maths.
             </p>
-            <div class="tech-tags" style="margin-top:14px;">
-              <span class="tech-tag">Performance Marketing</span>
-              <span class="tech-tag">Digital Marketing Analytics</span>
-              <span class="tech-tag">SEO &amp; GEO</span>
-              <span class="tech-tag">Marketing Technology</span>
-            </div>
           </div>
 
           <div class="hero-actions">
-            <a href="#work" class="btn btn-primary">Explore Case Studies →</a>
-            <a href="#featured" class="btn btn-ghost">Featured Project: PerfOps</a>
-            <a href="projects.html" class="btn btn-ghost">All Projects</a>
+            <a href="#work" class="btn btn-primary">View My Work →</a>
             <a href="assets/Abhimanyu_K_CV.pdf" download class="btn btn-ghost">Download Resume</a>
             <a href="https://www.linkedin.com/in/abhimanyu-k-117271320/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn ↗</a>
             <a href="https://github.com/Abhimanyu0012" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub ↗</a>
@@ -407,14 +412,14 @@
       </div>
     </section>
 
-    <!-- 01 / Case Studies -->
+    <!-- 01 / Selected Work -->
     <section id="work">
       <div class="sec-head">
         <div>
-          <span class="kicker">01 / Case Studies</span>
-          <h2>Funnels, Audits &amp; Campaign Plans</h2>
+          <span class="kicker">01 / Selected Work</span>
+          <h2>Funnels, Campaigns &amp; One Core Tool</h2>
         </div>
-        <p class="sec-sub">Every case study states clearly what was tested vs. what remained an outside audit or practice blueprint.</p>
+        <p class="sec-sub">Ordered from marketing thinking to tooling. Every item states clearly what was tested vs. what stayed an outside audit or draft.</p>
       </div>
 
       <div class="work-grid">
@@ -433,19 +438,23 @@
             <div class="line-box"><small>Problem</small><p>Paid ads lose clicks after the tap when the ad copy promises one offer and the landing page shows something else.</p></div>
             <div class="line-box"><small>What I Did</small><p>Compared Minimalist's Jul 2026 evergreen ads against Dec 2026 creator ads in Meta Ad Library and checked their landing URLs on <code>beminimalist.co</code>.</p></div>
             <div class="line-box"><small>What I Found</small><p>A bundle ad sent clicks to a single <code>retinoid-2</code> product page with 0 visible reviews, buried offers, raw brief text in ad copy, and missing <code>utm_medium</code>.</p></div>
-            <div class="line-box"><small>What I'd Test Next</small><p>Route bundle ads to a multi-product bundle page, move reviews + <code>B2G3RDFREE</code> badge above the fold, and add a sticky mobile Add-to-Cart bar.</p></div>
+            <div class="line-box"><small>Test Next</small><p>Route bundle ads to a multi-product bundle page, move reviews + <code>B2G3RDFREE</code> badge above the fold, and add a sticky mobile Add-to-Cart bar.</p></div>
           </div>
 
-          <!-- Ad screenshots beside circled landing page leaks -->
+          <!-- Ad screenshots (larger + clickable lightbox) + landing page leaks -->
           <div class="teardown-grid">
             <div class="ad-shots">
               <figure class="ad-fig">
-                <img src="assets/minimalist-july-2026-ads.jpg" alt="Minimalist July 2026 Meta Ad Library ads" loading="lazy" decoding="async" />
-                <figcaption>Ad Cohort A (Jul 2026): B2G3RDFREE static offer</figcaption>
+                <button type="button" class="ad-shot-btn" data-lightbox-src="assets/minimalist-july-2026-ads.jpg" data-lightbox-caption="Ad Cohort A (Jul 2026): B2G3RDFREE static offer — click to enlarge">
+                  <img src="assets/minimalist-july-2026-ads.jpg" alt="Minimalist July 2026 Meta Ad Library ads" loading="lazy" decoding="async" />
+                </button>
+                <figcaption><span>Ad Cohort A (Jul 2026): B2G3RDFREE static offer</span><span>Click to enlarge ↗</span></figcaption>
               </figure>
               <figure class="ad-fig">
-                <img src="assets/minimalist-dec-2026-ads.png" alt="Minimalist December 2026 Meta Ad Library creator ads" loading="lazy" decoding="async" />
-                <figcaption>Ad Cohort B (Dec 2026): Creator video tests</figcaption>
+                <button type="button" class="ad-shot-btn" data-lightbox-src="assets/minimalist-dec-2026-ads.png" data-lightbox-caption="Ad Cohort B (Dec 2026): Creator video tests — click to enlarge">
+                  <img src="assets/minimalist-dec-2026-ads.png" alt="Minimalist December 2026 Meta Ad Library creator ads" loading="lazy" decoding="async" />
+                </button>
+                <figcaption><span>Ad Cohort B (Dec 2026): Creator video tests</span><span>Click to enlarge ↗</span></figcaption>
               </figure>
             </div>
 
@@ -485,8 +494,8 @@
           <div class="four-lines">
             <div class="line-box"><small>Problem</small><p>Local clinics waste daily search budget on students, job seekers, and people looking for free government hospitals.</p></div>
             <div class="line-box"><small>What I Did</small><p>Built a 10 km Chandigarh Search plan split into 2 tight ad groups (<em>Dental Implants</em> and <em>Root Canal</em>) with exact/phrase keywords and GA4 call tracking.</p></div>
-            <div class="line-box"><small>What I Found</small><p>Blocking 12 non-buying terms upfront protects small local budgets better than broad keywords with automated bidding.</p></div>
-            <div class="line-box"><small>What I'd Test Next</small><p>Run Maximize Clicks with a ₹45 CPC cap until 30 form/call conversions, then switch to Target CPA and prune search terms weekly.</p></div>
+            <div class="line-box"><small>Key Decision</small><p>Blocked 12 non-buying terms upfront to protect small local budgets rather than running broad keywords with automated bidding.</p></div>
+            <div class="line-box"><small>Test Next</small><p>Run Maximize Clicks with a ₹45 CPC cap until 30 form/call conversions, then switch to Target CPA and prune search terms weekly.</p></div>
           </div>
 
           <div class="drawer-detail" id="detail-search">
@@ -517,7 +526,7 @@
             <div class="line-box"><small>Problem</small><p>Needed a connected blog, email, and paid-traffic setup for a sample gaming brand (PixelForge) without a paid ad card.</p></div>
             <div class="line-box"><small>What I Did</small><p>Built a WordPress blog, set up a Mailchimp email campaign (tested on 2 Gmail accounts), and drafted a 3-tier Meta Traffic campaign.</p></div>
             <div class="line-box"><small>What I Found</small><p>Checking Nykaa across two public analytics sites gave 0.38% vs. 0.04% engagement—showing why third-party tools cannot replace GA4.</p></div>
-            <div class="line-box"><small>What I'd Test Next</small><p>Publish the Meta ad set with UTM tags and track real email signups from WordPress in GA4.</p></div>
+            <div class="line-box"><small>Test Next</small><p>Publish the Meta ad set with UTM tags and track real email signups from WordPress in GA4.</p></div>
           </div>
 
           <div class="drawer-detail" id="detail-intern">
@@ -533,71 +542,103 @@
           </div>
         </article>
 
-      </div>
-    </section>
-
-    <!-- 02 / Featured Project (PerfOps) -->
-    <section id="featured">
-      <div class="sec-head">
-        <div>
-          <span class="kicker">02 / Featured Project</span>
-          <h2>PerfOps — Performance Marketing Toolkit</h2>
-        </div>
-        <p class="sec-sub">Primary marketing technology case study. Built to check Indian D2C unit economics, Meta/Google CSV exports, and UTM hygiene before scaling spend.</p>
-      </div>
-
-      <article class="work-card product-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div>
-            <span class="badge badge-cyan">Featured Case Study · D2C Unit Economics</span>
-            <h3 class="work-title">PerfOps — Performance Marketing Toolkit</h3>
+        <!-- 4. One Core Tool: PerfOps -->
+        <article class="work-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <span class="badge badge-cyan">Tool Build · Dec 2026</span>
+              <h3 class="work-title">4. Performance Marketing Toolkit (PerfOps)</h3>
+            </div>
+            <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--dim);">Browser Tool · D2C Unit Economics</span>
           </div>
-          <a href="projects.html" class="btn btn-ghost btn-xs">All Projects (4 More) →</a>
-        </div>
 
-        <div class="product-split">
           <div class="four-lines">
-            <div class="line-box"><small>Problem</small><p>Ads Manager ROAS hides Indian COD returns, courier fees, and GST—making unprofitable orders look profitable on paper.</p></div>
-            <div class="line-box"><small>What I Did</small><p>Built a browser unit-economics calculator, Meta/Google CSV export auditor, MER tracker, and UTM link validator.</p></div>
-            <div class="line-box"><small>What I Found</small><p>A ₹1,499 COD product with 15% RTO needs a much stricter target CPA than surface-level gross margin suggests.</p></div>
-            <div class="line-box"><small>What I'd Test Next</small><p>Upload real weekly Meta and Google CSV exports from an internship account to replace the simulated practice CSVs.</p></div>
+            <div class="line-box"><small>Problem</small><p>Ads Manager ROAS hides Indian COD returns, courier fees, and GST—making unprofitable orders look profitable.</p></div>
+            <div class="line-box"><small>What I Did</small><p>Built a browser calculator and CSV checker for Indian D2C unit economics, Meta/Google CSV audits, MER, and UTM links.</p></div>
+            <div class="line-box"><small>What I Found</small><p>A ₹1,499 COD product with 15% returns needs a much lower CPA than surface-level gross margin suggests.</p></div>
+            <div class="line-box"><small>Test Next</small><p>Upload real weekly Meta and Google CSV exports from an internship account to replace the simulated sample CSVs.</p></div>
           </div>
 
-          <figure class="product-shot">
-            <img src="assets/perfops-preview.png" alt="PerfOps Performance Marketing Toolkit screenshot" loading="lazy" decoding="async" />
-            <figcaption>PerfOps: D2C Unit Economics, CSV Audit &amp; UTM Builder</figcaption>
-          </figure>
-        </div>
-
-        <div class="line-box">
-          <small>Key Capabilities</small>
-          <p>Break-even ROAS &amp; target CPA modeling · Meta/Google CSV diagnostic audit · Marketing Efficiency Ratio (MER) tracking · UTM link QA &amp; saved browser calculation history.</p>
-        </div>
-
-        <div class="drawer-detail" id="detail-toolkit">
-          <div class="cs-grid">
-            <div class="cs-box"><small>Objectives</small><p>Give performance marketers a fast browser check for break-even CPA, MER, and messy Meta/Google CSV exports.</p></div>
-            <div class="cs-box"><small>Architecture</small><p>Client-side modular calculators with persistent browser history and zero external API dependencies.</p></div>
-            <div class="cs-box"><small>Limitations</small><p>Included sample CSVs are simulated practice data; relies on manual export uploads for live accounts.</p></div>
-            <div class="cs-box"><small>Lessons Learned</small><p>Checking net-of-GST contribution margin alongside COD RTO prevents premature ad budget scaling.</p></div>
+          <div class="drawer-detail" id="detail-toolkit">
+            <ul>
+              <li>Runs locally in your browser with saved calculation history (no login or ad-account upload needed).</li>
+              <li>Included sample CSVs are simulated practice data.</li>
+            </ul>
           </div>
-        </div>
 
-        <div class="work-foot">
-          <button type="button" class="btn btn-ghost btn-xs toggle-btn" data-target="detail-toolkit" aria-expanded="false">View Case Study</button>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a href="https://abhimanyu0012.github.io/perf-marketing-toolkit/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-xs">Live Demo ↗</a>
-            <a href="https://github.com/Abhimanyu0012/perf-marketing-toolkit" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-xs">GitHub Repository ↗</a>
+          <div class="work-foot">
+            <button type="button" class="btn btn-ghost btn-xs toggle-btn" data-target="detail-toolkit" aria-expanded="false">Inspect Case Study</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="https://abhimanyu0012.github.io/perf-marketing-toolkit/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-xs">Live Tool ↗</a>
+              <a href="https://github.com/Abhimanyu0012/perf-marketing-toolkit" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-xs">GitHub ↗</a>
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
+
+      </div>
     </section>
 
-    <!-- Interactive Funnel Lab (Part of Case Study Diagnostics) -->
+    <!-- Secondary Projects Section -->
+    <section id="projects" style="padding:36px 0;">
+      <div class="sec-head" style="margin-bottom:16px;">
+        <div>
+          <span class="kicker">Marketing Tools</span>
+          <h2 style="font-size:clamp(1.2rem, 2vw, 1.45rem);">Projects</h2>
+        </div>
+        <p class="sec-sub" style="font-size:0.84rem;">Four focused browser and workflow tools built alongside the case studies above.</p>
+      </div>
+
+      <div class="proj-mini-grid">
+        <article class="proj-mini-card">
+          <div>
+            <h3>AdPulse</h3>
+            <p>D2C media planner and Delivered-ROAS simulator accounting for COD RTO, GST, and prepaid fees.</p>
+          </div>
+          <div class="proj-mini-links">
+            <a href="https://abhimanyu0012.github.io/adpulse-media-planner/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Live Demo ↗</a>
+            <a href="https://github.com/Abhimanyu0012/adpulse-media-planner" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="proj-mini-card">
+          <div>
+            <h3>RankPulse</h3>
+            <p>SEO keyword organizer, Google Search Console CSV quick-win finder, and GEO readiness checklist.</p>
+          </div>
+          <div class="proj-mini-links">
+            <a href="https://abhimanyu0012.github.io/rankpulse-seo-optimizer/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Live Demo ↗</a>
+            <a href="https://github.com/Abhimanyu0012/rankpulse-seo-optimizer" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="proj-mini-card">
+          <div>
+            <h3>SocialPulse</h3>
+            <p>Local-first social media calendar, content studio, brand workspace, and analytics platform.</p>
+          </div>
+          <div class="proj-mini-links">
+            <a href="https://abhimanyu0012.github.io/socialpulse-social-media-manager/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Live Demo ↗</a>
+            <a href="https://github.com/Abhimanyu0012/socialpulse-social-media-manager" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="proj-mini-card">
+          <div>
+            <h3>AI Marketing Crew</h3>
+            <p>Automated workflow turning a campaign brief into a 7-day Instagram content calendar.</p>
+          </div>
+          <div class="proj-mini-links">
+            <a href="https://github.com/Abhimanyu0012/ai-marketing-crew" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 / Interactive Funnel Lab -->
     <section id="diagnostics">
       <div class="sec-head">
         <div>
-          <span class="kicker">Interactive Funnel Lab</span>
+          <span class="kicker">02 / Funnel Troubleshooting</span>
           <h2>How I Check a Broken Meta Campaign</h2>
         </div>
         <p class="sec-sub">Click a symptom to see which metric I check first and what I change.</p>
@@ -643,49 +684,11 @@
       </div>
     </section>
 
-    <!-- 03 / About -->
-    <section id="about">
-      <div class="sec-head">
-        <div>
-          <span class="kicker">03 / About</span>
-          <h2>Marketing Thinking Backed by Practical Tooling</h2>
-        </div>
-      </div>
-
-      <div class="panel">
-        <p class="muted" style="font-size:0.9rem; margin:0 0 10px;">
-          I'm Abhimanyu K, a 3rd-year BBA (Hons.) Digital Marketing student at Chandigarh University (from Kannur, Kerala). I focus on connecting paid campaign strategy with clean tracking, landing-page CRO, and unit-economics verification.
-        </p>
-        <p class="muted" style="font-size:0.9rem; margin:0;">
-          During my training and internship at Tripple One Solutions, I practiced WordPress publishing, Mailchimp email workflows, and Meta Traffic campaign structuring—and built browser-first MarTech tools to test the numbers hands-on.
-        </p>
-      </div>
-    </section>
-
-    <!-- 04 / Skills -->
-    <section id="skills">
-      <div class="sec-head">
-        <div>
-          <span class="kicker">04 / Skills</span>
-          <h2>Core Capabilities &amp; Stack</h2>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="kv-list">
-          <div class="kv-row"><span>PERFORMANCE MARKETING</span><span>Meta Ads Manager · Google Search · Funnel CRO</span></div>
-          <div class="kv-row"><span>MARKETING ANALYTICS</span><span>GA4 · Search Console · UTM QA · Delivered ROAS</span></div>
-          <div class="kv-row"><span>SEO &amp; GEO</span><span>Keyword Clustering · On-Page &amp; GEO Audits</span></div>
-          <div class="kv-row"><span>MARKETING TECHNOLOGY</span><span>HTML/CSS/JS · IndexedDB · Python · Excel/CSV</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 / Experience & Education -->
+    <!-- 03 / Certificates & Education -->
     <section id="credentials">
       <div class="sec-head">
         <div>
-          <span class="kicker">05 / Experience &amp; Education</span>
+          <span class="kicker">03 / Certificates &amp; Education</span>
           <h2>Verified Credentials</h2>
         </div>
         <p class="sec-sub">Every external certificate links to its verification page. Dates match the issued certificates.</p>
@@ -759,11 +762,11 @@
       </div>
     </section>
 
-    <!-- 06 / Next Test (Real ₹500 Plan) -->
+    <!-- 04 / Next Test (Real ₹500 Plan) -->
     <section id="roadmap">
       <div class="sec-head">
         <div>
-          <span class="kicker">06 / Planned Live Test</span>
+          <span class="kicker">04 / Planned Live Test</span>
           <h2>Next Step: Real ₹500 Meta Test</h2>
         </div>
       </div>
@@ -791,11 +794,11 @@
       </div>
     </section>
 
-    <!-- 07 / Contact -->
+    <!-- 05 / Contact -->
     <section id="contact">
       <div class="cta-banner">
         <div>
-          <span class="kicker">07 / Contact</span>
+          <span class="kicker">05 / Contact</span>
           <h2 style="margin-top:6px;">Looking for a performance marketing intern?</h2>
           <p style="color:var(--muted); margin:8px 0 12px; font-size:0.92rem;">
             Based in Chandigarh · Available for performance marketing internships or junior paid-social roles (onsite or remote).
@@ -824,6 +827,16 @@
       <span>Meta Ads · Google Ads · GA4</span>
     </div>
   </footer>
+
+  <div class="lightbox" id="imgLightbox" role="dialog" aria-modal="true" aria-label="Ad screenshot preview">
+    <div class="lightbox-box">
+      <img id="lightboxImg" src="" alt="Enlarged Meta Ad Library screenshot" />
+      <div class="lightbox-foot">
+        <span id="lightboxCaption"></span>
+        <button type="button" id="lightboxClose" class="btn btn-ghost btn-xs">Close ✕</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -943,6 +956,25 @@
           }
           setTimeout(() => { copyMsg.textContent = ''; }, 3500);
         });
+      }
+
+      // Ad Screenshot Lightbox
+      const lb = document.getElementById('imgLightbox');
+      const lbImg = document.getElementById('lightboxImg');
+      const lbCap = document.getElementById('lightboxCaption');
+      const lbClose = document.getElementById('lightboxClose');
+      if (lb && lbImg && lbCap) {
+        const closeLb = () => { lb.classList.remove('open'); lbImg.src = ''; };
+        document.querySelectorAll('.ad-shot-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            lbImg.src = btn.dataset.lightboxSrc;
+            lbCap.textContent = btn.dataset.lightboxCaption || '';
+            lb.classList.add('open');
+          });
+        });
+        lbClose?.addEventListener('click', closeLb);
+        lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
       }
     })();
   </script>
