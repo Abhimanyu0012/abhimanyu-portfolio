@@ -541,7 +541,7 @@
           <div class="drawer-detail" id="detail-intern">
             <ul>
               <li><strong>Deliverables:</strong> 44-page Chandigarh University internship report and 14-slide presentation supervised by Ms. Sneha &amp; Ms. Hena Nazir.</li>
-              <li><strong>Research Note (Third-Party Tools):</strong> Comparing Nykaa across two public social-analytics sites produced different engagement rates because each estimates reach and interactions differently—confirming why calculation methods must be checked and third-party estimators cannot replace GA4.</li>
+              <li><strong>Research Note (Third-Party Tools):</strong> Two public social-analytics sites reported different engagement rates for Nykaa, possibly due to different calculation methods, so I check the method before quoting a third-party figure.</li>
               <li><strong>Limitations:</strong> Mailchimp remained in Draft after Gmail test delivery, and Meta Ads stayed unpublished (zero live spend or impressions).</li>
             </ul>
           </div>
@@ -565,7 +565,7 @@
           <div class="four-lines">
             <div class="line-box"><small>Problem</small><p>Ads Manager ROAS hides Indian COD returns, courier fees, and GST—making unprofitable orders look profitable.</p></div>
             <div class="line-box"><small>What I Did</small><p>Built a browser calculator and CSV checker for Indian D2C unit economics, Meta/Google CSV audits, MER, and UTM links.</p></div>
-            <div class="line-box"><small>What I Found</small><p>Simulated ₹1,499 COD example: deducting ₹380 COGS, ₹90 shipping, and ₹225 RTO loss (at 15% returns) leaves ₹804 before GST—giving a much lower break-even CPA than surface gross margin suggests.</p></div>
+            <div class="line-box"><small>What I Found</small><p>Using PerfOps's simulated ₹1,499 COD/prepaid preset (60% COD at 15% RTO, 12% GST, ₹520 COGS, ₹90 shipping), Delivered Contribution drops to ₹652.62 (90.2% delivered rate), capping Placed Max CPA at ₹588.67 (2.55x break-even ROAS).</p></div>
             <div class="line-box"><small>Test Next</small><p>Upload real weekly Meta and Google CSV exports from an internship account to replace the simulated sample CSVs.</p></div>
           </div>
 
@@ -576,9 +576,10 @@
 
           <div class="drawer-detail" id="detail-toolkit">
             <ul>
-              <li><strong>Calculation Methodology:</strong> Pre-GST Contribution Margin = Selling Price − COGS − Shipping − Expected RTO Loss (RTO% × Order Value / Return Cost). Break-Even CPA derives from net-of-GST contribution margin.</li>
-              <li>Runs locally in your browser with saved calculation history (no login or ad-account upload needed).</li>
-              <li><strong>Limitations:</strong> Included sample CSVs are simulated practice data; requires manual Meta/Google CSV exports for real account metrics.</li>
+              <li><strong>Simulated ₹1,499 Preset Inputs:</strong> AOV ₹1,499 (12% output GST), COGS ₹520 (ITC off), shipping ₹90, packaging ₹20, payment fee 2%, 60% COD share (15% COD RTO, ₹25 COD fee, ₹135 reverse courier), 40% prepaid (2% return), target profit ₹200/delivered order.</li>
+              <li><strong>Calculated Tool Outputs:</strong> Delivered Rate <code>90.2%</code> · Delivered Contribution <code>₹652.62</code> · Placed Max CPA <code>₹588.67</code> · Placed Target CPA <code>₹408.27</code> · Break-Even ROAS <code>2.55x</code>.</li>
+              <li><strong>Calculation Methodology:</strong> Delivered Contribution = Net Revenue (ex-GST) − COGS − forward shipping − packaging − gateway/COD fees − wasted courier cost on failed RTO orders; Placed Max CPA = Delivered Contribution × Delivered Rate.</li>
+              <li><strong>Limitations:</strong> Included preset and sample CSVs are simulated practice data; real account audits require uploading your own Meta/Google CSV exports.</li>
             </ul>
           </div>
 
