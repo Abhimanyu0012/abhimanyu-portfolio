@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abhimanyu0012.github.io/abhimanyu-portfolio/sitemap.xml
