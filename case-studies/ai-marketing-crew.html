@@ -513,25 +513,25 @@
     <section id="limitations">
       <h2>8. Limitations</h2>
       <ul>
-        <li><strong>Private local demo only:</strong> Not a hosted, cloud-deployed, or multi-tenant SaaS application.</li>
-        <li><strong>No PostgreSQL persistence:</strong> Uses workspace-isolated local JSON files (<code>LocalJsonRepository</code>).</li>
-        <li><strong>Analytics imports are not persisted:</strong> <code>LocalJsonRepository.ALLOWED_COLLECTIONS</code> excludes <code>analytics</code>, so CSVs are imported and analyzed on demand only.</li>
+        <li><strong>Single-instance Render Free demo:</strong> Hosted privately with <code>HttpOnly</code> passcode session auth. Render Free sleeps after ~15 minutes idle (~1 min cold start) and uses an <strong>ephemeral filesystem</strong> — user edits reset on sleep/restart, and <code>demo_seed</code> automatically re-populates the 10 illustrative records on every boot.</li>
+        <li><strong>In-memory sessions &amp; rate limiting:</strong> <code>SessionManager</code> and <code>SlidingWindowRateLimiter</code> run in process memory (single instance only). Behind reverse proxies like Render, rate limiting keys off direct peer IP (<code>req.client.host</code>).</li>
+        <li><strong>No PostgreSQL persistence:</strong> Uses workspace-isolated local JSON files (<code>LocalJsonRepository</code>). Imported analytics now persist as <code>analytics/latest.json</code> per workspace (surviving reloads and restarts with persistent storage), rather than per-project historical runs.</li>
         <li><strong>No automatic publishing:</strong> No live Meta, Google Ads, or Instagram publishing integrations exist.</li>
         <li><strong>Sample analytics are simulated:</strong> Preloaded rows are <code>[SAMPLE]</code> synthetic INR data, not actual client performance.</li>
-        <li><strong>Environment-unverified checks:</strong> Docker image build/Compose execution and live Groq API / <code>crewai run</code> were not verified in this environment (no local Docker CLI or <code>GROQ_API_KEY</code>).</li>
-        <li><strong>Optional FastAPI wrapper parity:</strong> <code>create_app()</code> exposes only the original Phase 7 routes, not the newer Starlette <code>/demo</code>, <code>/v1/workspace/summary</code>, <code>/v1/demo/sample-csv</code>, or <code>/v1/export/{project_id}</code> routes.</li>
+        <li><strong>Live Groq LLM execution unverified:</strong> Docker build, non-root volume writes, auto-seeding, auth/cookie checks, and restart persistence are verified in GitHub Actions CI, but live Groq API / <code>crewai run</code> has not been run here (no <code>GROQ_API_KEY</code> configured).</li>
+        <li><strong>Legacy compatibility &amp; wrapper parity:</strong> The legacy <code>record_review_decision()</code> helper skips <code>approval_eligible</code> checks to keep older tests green (the live API uses v2 <code>transition_approval_status()</code>). Optional FastAPI wrapper <code>create_app()</code> covers original Phase 7 routes rather than the Starlette <code>/demo</code>, <code>/login</code>, and <code>/v1/export/{project_id}</code> routes.</li>
       </ul>
     </section>
 
     <section id="next">
       <h2>9. What's Next (Planned Future Work)</h2>
-      <p>None of the items below are implemented today — they represent the next steps to evolve this local demo toward a hosted product:</p>
+      <p>The items below are not implemented yet — they represent the next steps to evolve this private demo toward a multi-tenant SaaS product:</p>
       <ul>
-        <li>PostgreSQL persistence with SQLAlchemy and Alembic implementing the existing <code>WorkspaceRepository</code> interface.</li>
-        <li>Persisted analytics collection with trend, period-over-period, and anomaly views inside the dashboard.</li>
-        <li>Multi-user authentication, RBAC, mandatory <code>API_KEY</code> enforcement when <code>APP_ENV=production</code>, rate limiting, and CORS policies.</li>
+        <li>Durable cloud storage: PostgreSQL persistence (SQLAlchemy + Alembic) implementing the existing <code>WorkspaceRepository</code> interface, or mounting a persistent disk on Render.</li>
+        <li>Per-project historical analytics storage with trend, period-over-period, and anomaly views inside the dashboard.</li>
+        <li>Multi-user authentication &amp; RBAC, Redis-backed shared sessions/rate limiting, trusted proxy-aware client IP handling, and strict CORS policies.</li>
         <li>Structured monitoring/observability and wiring <code>security.py</code> helpers into outbound HTTP fetchers.</li>
-        <li>Verified Docker runtime build and a live, redacted Groq execution walkthrough.</li>
+        <li>A live, redacted Groq execution walkthrough once API credentials are configured.</li>
       </ul>
     </section>
 
